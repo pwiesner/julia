@@ -393,10 +393,21 @@ final class PaletteViewModel {
         // hunts, so it rides the title — never sacrificed to context.
         // Auto-named windows already promote it to the title itself;
         // homeless windows at ~ or / say so instead of saying nothing.
-        let accessory = [
-            (window.displayName == window.projectName ? nil : window.projectName) ?? window.locationLabel,
-            window.gitBranch.map { "⎇ \($0)" }
-        ].compactMap(\.self).joined(separator: " · ")
+        // A worktree's title is already project/task, so its accessory
+        // carries the note it was created with, and the branch only when
+        // it isn't the worktree's own (that would just repeat the title).
+        let accessory: String = if let worktree = window.worktree {
+            [
+                window.displayName == window.worktreeLabel ? nil : window.worktreeLabel,
+                window.gitDescription,
+                window.gitBranch.flatMap { $0 == worktree.name ? nil : "⎇ \($0)" }
+            ].compactMap(\.self).joined(separator: " · ")
+        } else {
+            [
+                (window.displayName == window.projectName ? nil : window.projectName) ?? window.locationLabel,
+                window.gitBranch.map { "⎇ \($0)" }
+            ].compactMap(\.self).joined(separator: " · ")
+        }
         return PaletteItem(
             title: "\(session.name):\(window.index) \(window.displayTitle)",
             subtitle: nil,

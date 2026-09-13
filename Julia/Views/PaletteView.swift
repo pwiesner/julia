@@ -422,6 +422,9 @@ struct PaletteView: View {
         if let branch = window.gitBranch {
             parts.append("⎇ \(branch)")
         }
+        if let description = window.gitDescription {
+            parts.append(description)
+        }
         return parts.joined(separator: " · ")
     }
 

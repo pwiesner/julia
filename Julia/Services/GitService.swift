@@ -21,6 +21,71 @@ enum GitService {
         return trimmed.count >= 7 ? String(trimmed.prefix(7)) : nil
     }
 
+    /// Returns the branch's description (`git branch --edit-description`,
+    /// stored as `branch.<name>.description` in the repository config) for
+    /// the repository containing `path`. That is where `git tree` keeps the
+    /// one-line note a worktree was created with. First line only; nil when
+    /// unset.
+    static func branchDescription(forDirectory path: String, branch: String) -> String? {
+        guard let gitDir = findGitDir(startingAt: path),
+              let config = try? String(
+                contentsOf: commonDir(of: gitDir).appending(path: "config"), encoding: .utf8
+              )
+        else { return nil }
+
+        let header = "[branch \"\(branch)\"]"
+        var inSection = false
+        for rawLine in config.split(separator: "\n") {
+            let line = rawLine.trimmingCharacters(in: .whitespaces)
+            if line.hasPrefix("[") {
+                inSection = line == header
+                continue
+            }
+            guard inSection, let equals = line.firstIndex(of: "=") else { continue }
+            guard line[..<equals].trimmingCharacters(in: .whitespaces) == "description" else { continue }
+            let value = unquoted(line[line.index(after: equals)...].trimmingCharacters(in: .whitespaces))
+            let firstLine = value.split(separator: "\n").first.map(String.init) ?? ""
+            return firstLine.isEmpty ? nil : firstLine
+        }
+        return nil
+    }
+
+    /// Git config values: backslash escapes apply everywhere (`\n` is a
+    /// newline even unquoted), quotes are optional and protect `#` and `;`,
+    /// which otherwise start a comment.
+    private static func unquoted(_ value: String) -> String {
+        var body = Substring(value)
+        if body.hasPrefix("\""), body.hasSuffix("\""), body.count >= 2 {
+            body = body.dropFirst().dropLast()
+        } else if let comment = body.firstIndex(where: { $0 == "#" || $0 == ";" }) {
+            body = body[..<comment]
+        }
+        var result = ""
+        var escaped = false
+        for character in body {
+            if escaped {
+                result.append(character == "n" ? "\n" : character)
+                escaped = false
+            } else if character == "\\" {
+                escaped = true
+            } else {
+                result.append(character)
+            }
+        }
+        return result.trimmingCharacters(in: .whitespaces)
+    }
+
+    /// The directory holding the repository's shared files (config, refs).
+    /// A worktree's git directory is private to it and names the shared one
+    /// in a `commondir` file; a regular repository's is its own.
+    private static func commonDir(of gitDir: URL) -> URL {
+        guard let relative = (try? String(contentsOf: gitDir.appending(path: "commondir"), encoding: .utf8))?
+                .trimmingCharacters(in: .whitespacesAndNewlines),
+              !relative.isEmpty
+        else { return gitDir }
+        return gitDir.appending(path: relative).standardizedFileURL
+    }
+
     /// Locates the effective git directory for `path`. Handles both regular
     /// repositories (`.git` directory) and worktrees/submodules, where `.git`
     /// is a file containing "gitdir: <actual location>".

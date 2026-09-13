@@ -62,6 +62,7 @@ actor TmuxService {
         // file reads; cache per refresh since windows often share a directory.
         var windowsBySessionId: [String: [TmuxWindow]] = [:]
         var branchByPath: [String: String?] = [:]
+        var descriptionByPath: [String: String?] = [:]
         for line in windowsLines.components(separatedBy: "\n") where !line.isEmpty {
             let parts = line.components(separatedBy: sep)
             guard parts.count >= 9,
@@ -80,6 +81,12 @@ actor TmuxService {
                 branchByPath[path, default: GitService.currentBranch(forDirectory: path)]
             }
             if let currentPath { branchByPath[currentPath] = gitBranch }
+            let gitDescription: String? = if let currentPath, let gitBranch {
+                descriptionByPath[currentPath, default: GitService.branchDescription(forDirectory: currentPath, branch: gitBranch)]
+            } else {
+                nil
+            }
+            if let currentPath { descriptionByPath[currentPath] = gitDescription }
             // Agent activity is deliberately NOT resolved here: it needs a
             // pane capture per candidate window, which dominates load time
             // on large servers. See agentActivities(in:).
@@ -94,6 +101,7 @@ actor TmuxService {
                 currentPath: currentPath,
                 currentCommand: currentCommand,
                 gitBranch: gitBranch,
+                gitDescription: gitDescription,
                 panePid: panePid,
                 paneTitle: paneTitle
             )

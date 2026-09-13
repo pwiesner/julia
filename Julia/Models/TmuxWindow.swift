@@ -17,6 +17,9 @@ struct TmuxWindow: Identifiable, Hashable, Sendable {
     let currentCommand: String?
     /// Checked-out branch of the repository at `currentPath`, if any.
     let gitBranch: String?
+    /// The branch's description, when one was written — `git tree` stores
+    /// the note a worktree was created with there.
+    let gitDescription: String?
     /// Root process of the window's active pane (usually the shell).
     let panePid: Int?
     /// The pane's terminal title. Claude Code keeps a task summary here;
@@ -56,6 +59,7 @@ struct TmuxWindow: Identifiable, Hashable, Sendable {
         currentPath: String? = nil,
         currentCommand: String? = nil,
         gitBranch: String? = nil,
+        gitDescription: String? = nil,
         panePid: Int? = nil,
         paneTitle: String? = nil,
         agentActivity: ClaudeActivity? = nil
@@ -70,6 +74,7 @@ struct TmuxWindow: Identifiable, Hashable, Sendable {
         self.currentPath = currentPath
         self.currentCommand = currentCommand
         self.gitBranch = gitBranch
+        self.gitDescription = gitDescription
         self.panePid = panePid
         self.paneTitle = paneTitle
         self.agentActivity = agentActivity
@@ -87,6 +92,27 @@ struct TmuxWindow: Identifiable, Hashable, Sendable {
         )
         guard !path.isEmpty, path != "/", path != home else { return nil }
         return URL(filePath: path).lastPathComponent
+    }
+
+    /// Folder that `git tree` keeps a project's worktrees in.
+    private static let worktreeContainer = ".worktrees"
+
+    /// The worktree this window sits in, at any depth: the project the
+    /// worktree belongs to and the worktree's own name. Recognized by the
+    /// `git tree` layout, `<project>/.worktrees/<name>`, so no git call.
+    var worktree: (project: String, name: String)? {
+        guard let currentPath else { return nil }
+        let components = URL(filePath: currentPath).standardizedFileURL.pathComponents
+        guard let container = components.lastIndex(of: Self.worktreeContainer),
+              container >= 1, container + 1 < components.count
+        else { return nil }
+        return (components[container - 1], components[container + 1])
+    }
+
+    /// "julia/review-kims-pr": how a worktree window is named. Its folder
+    /// name alone would be the task, without the project it belongs to.
+    var worktreeLabel: String? {
+        worktree.map { "\($0.project)/\($0.name)" }
     }
 
     private static func trimmingTrailingSlash(_ path: String) -> String {
@@ -230,9 +256,13 @@ struct TmuxWindow: Identifiable, Hashable, Sendable {
 
     /// Name to show in listings. Auto-generated names like "zsh" or
     /// "claude.exe" say nothing about the window, so prefer the project
-    /// directory when there is one; user-chosen names win.
+    /// directory when there is one — or the project/worktree pair, since a
+    /// worktree's folder is named after its task, not its project.
+    /// User-chosen names win.
     var displayName: String {
-        if hasAutomaticName, let projectName {
+        if hasAutomaticName, let worktreeLabel {
+            worktreeLabel
+        } else if hasAutomaticName, let projectName {
             projectName
         } else {
             name.isEmpty ? (currentCommand ?? "?") : name
@@ -282,14 +312,17 @@ struct TmuxWindow: Identifiable, Hashable, Sendable {
         return agentMessage.lowercased() == "claude is waiting for your input" ? nil : agentMessage
     }
 
-    /// True if the window's name, project directory, path, or foreground
-    /// command matches the query. Used for palette filtering.
+    /// True if the window's name, project directory, path, foreground
+    /// command, branch, or branch description matches the query. Used for
+    /// palette filtering — the description is how a weeks-old worktree is
+    /// found again by what it was for.
     func matches(_ query: String) -> Bool {
         guard !query.isEmpty else { return true }
         if name.localizedStandardContains(query) { return true }
         if let currentPath, currentPath.localizedStandardContains(query) { return true }
         if let currentCommand, currentCommand.localizedStandardContains(query) { return true }
         if let gitBranch, gitBranch.localizedStandardContains(query) { return true }
+        if let gitDescription, gitDescription.localizedStandardContains(query) { return true }
         return false
     }
 }
