@@ -19,6 +19,8 @@
 		E01000023 /* VisitHistoryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000023 /* VisitHistoryService.swift */; };
 		E01000040 /* TranscriptService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000040 /* TranscriptService.swift */; };
 		E01000041 /* PullRequestService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000041 /* PullRequestService.swift */; };
+		E01000050 /* WindowNameSuggester.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000050 /* WindowNameSuggester.swift */; };
+		E01000051 /* ClaudeNamingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000051 /* ClaudeNamingService.swift */; };
 		E01000044 /* HealthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000044 /* HealthService.swift */; };
 		E01000046 /* SeenLedgerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000046 /* SeenLedgerService.swift */; };
 		E01000047 /* VisitIngestService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000047 /* VisitIngestService.swift */; };
@@ -58,6 +60,8 @@
 		E02000023 /* VisitHistoryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitHistoryService.swift; sourceTree = "<group>"; };
 		E02000040 /* TranscriptService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptService.swift; sourceTree = "<group>"; };
 		E02000041 /* PullRequestService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PullRequestService.swift; sourceTree = "<group>"; };
+		E02000050 /* WindowNameSuggester.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowNameSuggester.swift; sourceTree = "<group>"; };
+		E02000051 /* ClaudeNamingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeNamingService.swift; sourceTree = "<group>"; };
 		E02000044 /* HealthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthService.swift; sourceTree = "<group>"; };
 		E02000046 /* SeenLedgerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeenLedgerService.swift; sourceTree = "<group>"; };
 		E02000047 /* VisitIngestService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitIngestService.swift; sourceTree = "<group>"; };
@@ -150,6 +154,8 @@
 				E02000023 /* VisitHistoryService.swift */,
 				E02000040 /* TranscriptService.swift */,
 				E02000041 /* PullRequestService.swift */,
+				E02000050 /* WindowNameSuggester.swift */,
+				E02000051 /* ClaudeNamingService.swift */,
 				E02000044 /* HealthService.swift */,
 				E02000046 /* SeenLedgerService.swift */,
 				E02000047 /* VisitIngestService.swift */,
@@ -278,6 +284,8 @@
 				E01000023 /* VisitHistoryService.swift in Sources */,
 				E01000040 /* TranscriptService.swift in Sources */,
 				E01000041 /* PullRequestService.swift in Sources */,
+				E01000050 /* WindowNameSuggester.swift in Sources */,
+				E01000051 /* ClaudeNamingService.swift in Sources */,
 				E01000044 /* HealthService.swift in Sources */,
 				E01000046 /* SeenLedgerService.swift in Sources */,
 				E01000047 /* VisitIngestService.swift in Sources */,

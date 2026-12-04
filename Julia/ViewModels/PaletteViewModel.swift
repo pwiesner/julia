@@ -45,6 +45,19 @@ final class PaletteViewModel {
     /// The selected window's pull request, once resolved; nil while
     /// unresolved or when there is none.
     var selectedPullRequest: PullRequestService.PullRequest?
+    /// Names offered on the rename screen, worked out once when the
+    /// window is picked; see WindowNameSuggester.
+    private(set) var renameSuggestions: [String] = []
+    /// The window on the rename screen, kept for asking Claude about it.
+    private var renamingWindow: TmuxWindow?
+    /// Claude's name for the window being renamed, once it answers.
+    private(set) var claudeNameSuggestion: String?
+    private(set) var isAskingClaude = false
+    private(set) var didClaudeFail = false
+    private var claudeNamingTask: Task<Void, Never>?
+    /// Without claude installed, the rename screen offers only local
+    /// suggestions.
+    private let canAskClaude = ClaudeNamingService.installedPath() != nil
 
     private let tmuxService = TmuxService()
     private let visitHistory: VisitHistoryService
@@ -103,9 +116,54 @@ final class PaletteViewModel {
             default:
                 return sessionPickerItems
             }
-        case .enteringInput:
-            return []
+        case .enteringInput(let command, let target):
+            return command == .renameWindow ? renameItems(target: target) : []
         }
+    }
+
+    /// The rename screen: what's typed so far (when anything is), then
+    /// the suggestions. Return applies the selected row, so a suggestion
+    /// is one keypress and a custom name is typed then return.
+    private func renameItems(target: String) -> [PaletteItem] {
+        let typed = searchText.trimmingCharacters(in: .whitespaces)
+        let suggestions = renameSuggestions.filter { $0.caseInsensitiveCompare(typed) != .orderedSame }
+        let typedItem = typed.isEmpty ? [] : [renameItem(named: typed, target: target, icon: "pencil")]
+        let suggestionItems = suggestions.enumerated().map { offset, name in
+            var item = renameItem(named: name, target: target, icon: "lightbulb")
+            item.sectionTitle = offset == 0 ? "Suggestions" : nil
+            return item
+        }
+        return typedItem + suggestionItems + claudeItems(target: target)
+    }
+
+    /// Last on the rename screen: the row that asks Claude, which becomes
+    /// Claude's answer once there is one. Kept in one place so the list
+    /// doesn't shift under the selection when the answer arrives.
+    private func claudeItems(target: String) -> [PaletteItem] {
+        guard canAskClaude else { return [] }
+        var item = if let claudeNameSuggestion {
+            renameItem(named: claudeNameSuggestion, target: target, icon: "sparkles")
+        } else {
+            PaletteItem(
+                title: isAskingClaude
+                    ? "Asking Claude…"
+                    : didClaudeFail ? "Claude didn't answer, try again" : "Ask Claude for a name",
+                subtitle: nil,
+                icon: "sparkles",
+                action: .askClaudeForName
+            )
+        }
+        item.sectionTitle = "Claude"
+        return [item]
+    }
+
+    private func renameItem(named name: String, target: String, icon: String) -> PaletteItem {
+        PaletteItem(
+            title: name,
+            subtitle: nil,
+            icon: icon,
+            action: .executeCommand(TmuxCommand(type: .renameWindow, argument: name, targetSession: target))
+        )
     }
 
     private var browsingItems: [PaletteItem] {
@@ -846,6 +904,31 @@ final class PaletteViewModel {
         }
     }
 
+    /// Cmd+R: straight to the rename screen for the window you're in,
+    /// skipping the command and the window picker. The current window
+    /// ranks last in the list, so it is never the selected row on open;
+    /// "the one I'm looking at" is what a rename usually means.
+    func renameCurrentWindow() {
+        guard let window = sessions.flatMap(\.windows).first(where: \.isCurrent) else { return }
+        beginRenaming(window)
+    }
+
+    private func beginRenaming(_ window: TmuxWindow) {
+        resetToBrowsing()
+        renameSuggestions = WindowNameSuggester.suggestions(for: window)
+        renamingWindow = window
+        mode = .enteringInput(command: .renameWindow, target: "\(window.sessionName):\(window.index)")
+    }
+
+    /// On the rename screen, typing puts the typed name in the top row;
+    /// keep the selection there so return applies what was just typed,
+    /// not a suggestion the arrow keys left selected earlier.
+    func selectTypedNameOnTyping() {
+        if case .enteringInput(.renameWindow, _) = mode {
+            selectedIndex = 0
+        }
+    }
+
     /// Leaves the tidy or help view; returns false if we weren't in one.
     func exitOverlayList() -> Bool {
         guard browseList == .tidy || browseList == .help else { return false }
@@ -953,10 +1036,26 @@ final class PaletteViewModel {
             default:
                 return false
             }
+            if command == .renameWindow, case .switchWindow(let sessionName, let windowIndex) = items[selectedIndex].action,
+               let window = sessions.first(where: { $0.name == sessionName })?.windows.first(where: { $0.index == windowIndex }) {
+                beginRenaming(window)
+                return false
+            }
             mode = .enteringInput(command: command, target: target)
             searchText = ""
             selectedIndex = 0
             return false
+
+        case .enteringInput(.renameWindow, let target):
+            let items = filteredItems
+            guard selectedIndex < items.count else { return false }
+            if case .askClaudeForName = items[selectedIndex].action {
+                askClaudeForName(target: target)
+                return false
+            }
+            await execute(action: items[selectedIndex].action)
+            resetToBrowsing()
+            return true
 
         case .enteringInput(let command, let target):
             let newValue = searchText.trimmingCharacters(in: .whitespaces)
@@ -996,6 +1095,36 @@ final class PaletteViewModel {
         mode = .browsing
         searchText = ""
         selectedIndex = 0
+        renameSuggestions = []
+        renamingWindow = nil
+        claudeNamingTask?.cancel()
+        claudeNamingTask = nil
+        claudeNameSuggestion = nil
+        isAskingClaude = false
+        didClaudeFail = false
+    }
+
+    /// Asks Claude for a name in the background; the palette stays
+    /// usable, and the answer replaces the ask row and takes the
+    /// selection so return applies it. An answer that arrives after the
+    /// rename screen closed is dropped.
+    private func askClaudeForName(target: String) {
+        guard let window = renamingWindow, !isAskingClaude else { return }
+        isAskingClaude = true
+        didClaudeFail = false
+        claudeNamingTask = Task {
+            let screen = (try? await tmuxService.paneText(target: target)) ?? ""
+            let name = await ClaudeNamingService.suggestName(
+                context: ClaudeNamingService.context(for: window, screen: screen)
+            )
+            guard !Task.isCancelled, mode == .enteringInput(command: .renameWindow, target: target) else { return }
+            isAskingClaude = false
+            claudeNameSuggestion = name
+            didClaudeFail = name == nil
+            if name != nil {
+                selectedIndex = filteredItems.count - 1
+            }
+        }
     }
 
     func switchToSession(_ sessionName: String) async {
@@ -1040,7 +1169,7 @@ final class PaletteViewModel {
                 recordWindowVisit(session: session, windowIndex: windowIndex)
                 await raiseTerminal()
 
-            case .command, .showWindows, .showAgents, .showTidy, .showHelp:
+            case .command, .showWindows, .showAgents, .showTidy, .showHelp, .askClaudeForName:
                 // Handled before execution or needing more input.
                 break
 

@@ -370,6 +370,12 @@ actor TmuxService {
         return PaneCapture(content: text, cols: cols, rows: rows)
     }
 
+    /// The bottom of the active pane in `target` plus some scrollback, as
+    /// plain text — no colours, wrapped lines joined.
+    func paneText(target: String, scrollback: Int = 60) async throws -> String {
+        try await execute(["capture-pane", "-p", "-J", "-t", target, "-S", "-\(scrollback)"])
+    }
+
     /// The server's global hooks, for install checks and the health page.
     func globalHooks() async throws -> String {
         try await execute(["show-hooks", "-g"])

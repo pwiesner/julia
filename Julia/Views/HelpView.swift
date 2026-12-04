@@ -25,6 +25,7 @@ struct HelpView: View {
                 ("⇥", "flip between windows and agents"),
                 ("⌘B", "toggle the sessions sidebar"),
                 ("⌘P", "open the selected branch's pull request"),
+                ("⌘R", "rename the window you're in, with suggestions"),
                 ("⌘⇧W", "wrap up the selected agent gracefully"),
                 ("⌘/", "this page"),
                 ("esc", "close")

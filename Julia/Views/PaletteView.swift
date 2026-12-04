@@ -70,6 +70,7 @@ struct PaletteView: View {
             // must not vanish into an invisible field — it returns to
             // the windows list with the keystroke in the search bar.
             viewModel.exitHelpOnTyping()
+            viewModel.selectTypedNameOnTyping()
             viewModel.updatePreview()
         }
         .onKeyPress(.escape) {
@@ -104,8 +105,8 @@ struct PaletteView: View {
 
     /// Invisible buttons carrying the palette's chords: cmd+1…9 activate
     /// the Nth row, cmd+shift+W wraps up the selected agent, cmd+K kills
-    /// the selected window in the tidy view, and cmd+P opens the selected
-    /// window's pull request.
+    /// the selected window in the tidy view, cmd+P opens the selected
+    /// window's pull request, and cmd+R renames the window you're in.
     private var quickJumpShortcuts: some View {
         Group {
             ForEach(1..<10, id: \.self) { number in
@@ -138,6 +139,11 @@ struct PaletteView: View {
                 }
             }
             .keyboardShortcut("p", modifiers: .command)
+
+            Button("") {
+                viewModel.renameCurrentWindow()
+            }
+            .keyboardShortcut("r", modifiers: .command)
         }
         .opacity(0)
         .accessibilityHidden(true)

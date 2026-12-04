@@ -124,6 +124,7 @@ struct PaletteItem: Identifiable, Sendable {
         case .showAgents: "screen:agents"
         case .showTidy: "screen:tidy"
         case .showHelp: "screen:help"
+        case .askClaudeForName: "rename:ask-claude"
         }
     }
 
@@ -172,5 +173,7 @@ struct PaletteItem: Identifiable, Sendable {
         case showAgents
         case showTidy
         case showHelp
+        /// On the rename screen: have Claude suggest a name.
+        case askClaudeForName
     }
 }
