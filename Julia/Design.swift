@@ -39,6 +39,7 @@ enum Design {
 
     static let rowIconWidth: Double = 18
     static let rowVerticalPadding: Double = 6
+    static let commandRowVerticalPadding: Double = 4
     /// How strongly a going-cold or compacted row is washed with its
     /// colour; selected, the row takes the colour in full.
     static let cautionWashOpacity: Double = 0.2

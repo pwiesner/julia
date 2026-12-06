@@ -153,6 +153,15 @@ struct PaletteItem: Identifiable, Sendable {
     var trailingSecondary: String? = nil
     let action: PaletteAction
 
+    /// Somewhere to go, or something to run.
+    var kind: PaletteItemKind {
+        switch action {
+        case .switchWindow: .window
+        case .switchSession: .session
+        case .command, .executeCommand, .showWindows, .showAgents, .showTidy, .showHelp, .askClaudeForName: .command
+        }
+    }
+
     /// One line of context per row — whichever matters most right now.
     /// Kind picks the rendering: asks demand attention, tasks read as
     /// quotes, plain is quiet plumbing.

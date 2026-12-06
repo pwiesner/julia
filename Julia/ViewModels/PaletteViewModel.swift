@@ -200,46 +200,63 @@ final class PaletteViewModel {
             case .help: return []  // the help page renders its own content
             case .windows: break
             }
+            // Places first, then everything that can be run. Hiding the
+            // commands until typed was tried and needed a line of text
+            // to explain itself; a heading and a quieter row do the
+            // same job without one.
             items.append(contentsOf: recentWindowItems)
             items.append(contentsOf: frecentSessionItems)
-            addAllCommands(to: &items)
-            return items
+            items.append(contentsOf: Self.allCommandItems)
+            return Self.sectioned(items)
         }
 
-        // Add matching sessions
+        var windowItems: [PaletteItem] = []
+        var sessionItems: [PaletteItem] = []
         for session in sessions {
             if session.name.lowercased().contains(query) {
-                items.append(PaletteItem(
+                sessionItems.append(PaletteItem(
                     title: session.name,
                     subtitle: Self.sessionSubtitle(for: session),
                     icon: "terminal",
                     action: .switchSession(session.name)
                 ))
             }
-
-            // Add matching windows
-            for window in session.windows {
-                if window.matches(query) {
-                    items.append(Self.windowItem(for: window, in: session))
-                }
+            for window in session.windows where window.matches(query) {
+                windowItems.append(Self.windowItem(for: window, in: session))
             }
         }
 
-        // Add commands based on context
+        var commands: [PaletteItem] = []
         if let command = parsedCommand {
-            // Add the parsed command as the first option
-            items.insert(PaletteItem(
+            commands.append(PaletteItem(
                 title: command.displayText,
-                subtitle: "Execute command",
+                subtitle: "↵ to run",
                 icon: command.type.icon,
                 action: .executeCommand(command)
-            ), at: 0)
+            ))
         }
         // Contextual commands appear regardless: a session named "tidy"
         // must not shadow the Tidy up feature (or "help" the keymap).
-        addContextualCommands(to: &items, query: query)
+        addContextualCommands(to: &commands, query: query)
 
-        return items
+        // What was typed parses as a whole command ("new api", a
+        // session's exact name): that is what return should run, so
+        // commands lead. Otherwise it is a search, and places lead.
+        let places = windowItems + sessionItems
+        return Self.sectioned(parsedCommand == nil ? places + commands : commands + places)
+    }
+
+    /// Puts a heading over each run of windows, sessions and commands.
+    private static func sectioned(_ items: [PaletteItem]) -> [PaletteItem] {
+        var previous: PaletteItemKind?
+        return items.map { item in
+            var item = item
+            if item.kind != previous {
+                item.sectionTitle = item.kind.title
+            }
+            previous = item.kind
+            return item
+        }
     }
 
     /// All windows in working-set order on one continuous frecency curve,
@@ -338,11 +355,12 @@ final class PaletteViewModel {
         return items
     }
 
-    /// Header for the actions column.
-    var listHeader: String {
+    /// Header for the actions column. The window list has none of its
+    /// own: its rows come under a heading per kind.
+    var listHeader: String? {
         guard mode == .browsing else { return "Actions" }
         switch browseList {
-        case .windows: return "Actions"
+        case .windows: return nil
         case .agents: return "Agents"
         case .tidy: return "Tidy up"
         case .help: return "Keyboard shortcuts"
@@ -1309,21 +1327,21 @@ final class PaletteViewModel {
 
     private static let windowsCommandItem = PaletteItem(
         title: "Windows",
-        subtitle: "back to the window list — home",
+        subtitle: "windows",
         icon: "macwindow",
         action: .showWindows
     )
 
     private static let agentsCommandItem = PaletteItem(
         title: "Agents overview",
-        subtitle: "who needs you, who's working, who's idle",
+        subtitle: "agents",
         icon: "sparkles",
         action: .showAgents
     )
 
     private static let tidyCommandItem = PaletteItem(
         title: "Tidy up",
-        subtitle: "review idle agents and stale windows",
+        subtitle: "tidy",
         icon: "wind",
         action: .showTidy
     )
@@ -1335,46 +1353,45 @@ final class PaletteViewModel {
         action: .showHelp
     )
 
-    private func addAllCommands(to items: inout [PaletteItem]) {
-        items.append(contentsOf: [
-            Self.tidyCommandItem,
-            PaletteItem(
-                title: "New session",
-                subtitle: "new <name>",
-                icon: TmuxCommandType.newSession.icon,
-                action: .command(.newSession)
-            ),
-            PaletteItem(
-                title: "New window",
-                subtitle: "window",
-                icon: TmuxCommandType.newWindow.icon,
-                action: .executeCommand(TmuxCommand(type: .newWindow))
-            ),
-            PaletteItem(
-                title: "Rename session",
-                subtitle: "rename <old> to <new>",
-                icon: TmuxCommandType.renameSession.icon,
-                action: .command(.renameSession)
-            ),
-            PaletteItem(
-                title: "Rename window",
-                subtitle: "rename-window <name>",
-                icon: TmuxCommandType.renameWindow.icon,
-                action: .command(.renameWindow)
-            ),
-            PaletteItem(
-                title: "Move window",
-                subtitle: "move <session>",
-                icon: TmuxCommandType.moveWindow.icon,
-                action: .command(.moveWindow)
-            ),
-            PaletteItem(
-                title: "Kill session",
-                subtitle: "kill <name>",
-                icon: TmuxCommandType.killSession.icon,
-                action: .command(.killSession)
-            ),
-            Self.helpCommandItem
-        ])
-    }
+    /// Every command, each with what to type (or press) for it.
+    private static let allCommandItems: [PaletteItem] = [
+        tidyCommandItem,
+        PaletteItem(
+            title: "New session",
+            subtitle: "new <name>",
+            icon: TmuxCommandType.newSession.icon,
+            action: .command(.newSession)
+        ),
+        PaletteItem(
+            title: "New window",
+            subtitle: "window",
+            icon: TmuxCommandType.newWindow.icon,
+            action: .executeCommand(TmuxCommand(type: .newWindow))
+        ),
+        PaletteItem(
+            title: "Rename session",
+            subtitle: "rename <old> to <new>",
+            icon: TmuxCommandType.renameSession.icon,
+            action: .command(.renameSession)
+        ),
+        PaletteItem(
+            title: "Rename window",
+            subtitle: "⌘R",
+            icon: TmuxCommandType.renameWindow.icon,
+            action: .command(.renameWindow)
+        ),
+        PaletteItem(
+            title: "Move window",
+            subtitle: "move <session>",
+            icon: TmuxCommandType.moveWindow.icon,
+            action: .command(.moveWindow)
+        ),
+        PaletteItem(
+            title: "Kill session",
+            subtitle: "kill <name>",
+            icon: TmuxCommandType.killSession.icon,
+            action: .command(.killSession)
+        ),
+        helpCommandItem
+    ]
 }

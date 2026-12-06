@@ -16,7 +16,7 @@ struct CommandRowView: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             Image(systemName: item.icon)
-                .foregroundStyle(iconStyle)
+                .foregroundStyle(isCommand && !isSelected ? titleStyle : iconStyle)
                 .frame(width: Design.rowIconWidth)
                 .accessibilityHidden(true)
 
@@ -24,6 +24,7 @@ struct CommandRowView: View {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(item.title)
                         .font(Design.rowTitleFont)
+                        .foregroundStyle(titleStyle)
                         .lineLimit(1)
                         .truncationMode(.tail)
 
@@ -35,7 +36,7 @@ struct CommandRowView: View {
                     }
                 }
 
-                if let subtitle = item.subtitle {
+                if let subtitle = item.subtitle, !isCommand {
                     Text(subtitle)
                         .font(Design.rowDetailFont)
                         .foregroundStyle(quietStyle)
@@ -56,7 +57,7 @@ struct CommandRowView: View {
 
             if let trailing {
                 Text(trailing)
-                    .font(Design.rowDetailFont)
+                    .font(isCommand ? Design.rowDetailFont.monospaced() : Design.rowDetailFont)
                     .monospacedDigit()
                     .foregroundStyle(quietStyle)
                     .lineLimit(1)
@@ -70,7 +71,7 @@ struct CommandRowView: View {
             }
         }
         .padding(.horizontal, Design.rowHorizontalPadding)
-        .padding(.vertical, Design.rowVerticalPadding)
+        .padding(.vertical, isCommand ? Design.commandRowVerticalPadding : Design.rowVerticalPadding)
         .foregroundStyle(isSelected ? AnyShapeStyle(selectedInk) : AnyShapeStyle(.primary))
         .background(rowFill, in: .rect(cornerRadius: Design.rowCornerRadius))
         .opacity(item.isStale && !isSelected && !isHovered ? 0.5 : 1)
@@ -81,8 +82,26 @@ struct CommandRowView: View {
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
-    /// "2m · 212K ctx": recency and context size on one line.
+    /// A command is one short line in the link colour, so it never
+    /// reads as a place to go: places are white, verbs are blue.
+    private var isCommand: Bool {
+        item.kind == .command
+    }
+
+    private var titleStyle: AnyShapeStyle {
+        if isSelected {
+            AnyShapeStyle(selectedInk)
+        } else if isCommand {
+            theme.link.map(AnyShapeStyle.init) ?? AnyShapeStyle(.secondary)
+        } else {
+            AnyShapeStyle(.primary)
+        }
+    }
+
+    /// "2m · 212K ctx": recency and context size on one line. A command
+    /// shows what to type for it there instead.
     private var trailing: String? {
+        if isCommand { return item.subtitle }
         let parts = [item.trailingPrimary, item.trailingSecondary].compactMap(\.self)
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }

@@ -304,7 +304,9 @@ struct PaletteView: View {
 
     private var commandList: some View {
         VStack(alignment: .leading, spacing: 0) {
-            sectionHeader(viewModel.listHeader)
+            if let header = viewModel.listHeader {
+                sectionHeader(header)
+            }
 
             if viewModel.mode == .browsing, viewModel.browseList == .help {
                 HelpView()

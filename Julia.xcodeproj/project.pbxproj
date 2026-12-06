@@ -41,6 +41,7 @@
 		E01000049 /* NudgeDelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000049 /* NudgeDelay.swift */; };
 		E01000056 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000056 /* Theme.swift */; };
 		E01000057 /* AgentTone.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000057 /* AgentTone.swift */; };
+		E01000061 /* PaletteItemKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000061 /* PaletteItemKind.swift */; };
 		E01000058 /* AgentCaution.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000058 /* AgentCaution.swift */; };
 		E01000059 /* ThemeColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000059 /* ThemeColors.swift */; };
 		E01000052 /* StatusLineEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000052 /* StatusLineEntry.swift */; };
@@ -91,6 +92,7 @@
 		E02000049 /* NudgeDelay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NudgeDelay.swift; sourceTree = "<group>"; };
 		E02000056 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		E02000057 /* AgentTone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentTone.swift; sourceTree = "<group>"; };
+		E02000061 /* PaletteItemKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaletteItemKind.swift; sourceTree = "<group>"; };
 		E02000058 /* AgentCaution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentCaution.swift; sourceTree = "<group>"; };
 		E02000059 /* ThemeColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeColors.swift; sourceTree = "<group>"; };
 		E02000052 /* StatusLineEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusLineEntry.swift; sourceTree = "<group>"; };
@@ -160,6 +162,7 @@
 				E02000049 /* NudgeDelay.swift */,
 				E02000056 /* Theme.swift */,
 				E02000057 /* AgentTone.swift */,
+				E02000061 /* PaletteItemKind.swift */,
 				E02000058 /* AgentCaution.swift */,
 				E02000059 /* ThemeColors.swift */,
 				E02000052 /* StatusLineEntry.swift */,
@@ -333,6 +336,7 @@
 				E01000049 /* NudgeDelay.swift in Sources */,
 				E01000056 /* Theme.swift in Sources */,
 				E01000057 /* AgentTone.swift in Sources */,
+				E01000061 /* PaletteItemKind.swift in Sources */,
 				E01000058 /* AgentCaution.swift in Sources */,
 				E01000059 /* ThemeColors.swift in Sources */,
 				E01000052 /* StatusLineEntry.swift in Sources */,
