@@ -55,13 +55,11 @@ Windows come first, most recently used at the top. The window you were in before
 
 ![One palette row with its five parts numbered and named](docs/images/palette-row.svg)
 
-| | Part | What it shows |
-|---|---|---|
-| 1 | Agent&nbsp;state | What the agent in the window is doing. The marks and colors are the same ones the status line uses |
-| 2 | Window | `0:2` is session `0`, window 2. After that comes the window's name. If you never named it, Julia uses its project folder with a slash on the end (`docs/`) |
-| 3 | Project&nbsp;and&nbsp;branch | The folder the window is in, and its git branch |
-| 4 | What&nbsp;it&nbsp;is&nbsp;asking,&nbsp;or&nbsp;doing | One line, whichever matters most right now. The agent's question if it asked one, then Claude's own summary of the task, then your last prompt, then the running command |
-| 5 | Last&nbsp;activity&nbsp;and&nbsp;context&nbsp;size | How long ago the agent asked or finished, and how much context it is holding. A cold agent shows what a reply would re-cache |
+1. **Agent state**: What the agent in the window is doing. The marks and colors are the same ones the status line uses.
+2. **Window**: `0:2` is session `0`, window 2. After that comes the window's name. If you never named it, Julia uses its project folder with a slash on the end (`docs/`).
+3. **Project and branch**: The folder the window is in, and its git branch.
+4. **What it is asking, or doing**: One line, whichever matters most right now. The agent's question if it asked one, then Claude's own summary of the task, then your last prompt, then the running command.
+5. **Last activity and context size**: How long ago the agent asked or finished, and how much context it is holding. A cold agent shows what a reply would re-cache.
 
 A window is found by its name, folder, branch or running command, so typing a ticket number finds its window. The selected window's pane is shown live on the right, so you can watch an agent think before you commit to the jump. ⌘P opens the selected branch's pull request.
 
@@ -140,7 +138,7 @@ Claude Code keeps a conversation cached for an hour (or five minutes) after the 
 
 | State | What a reply costs | Field |
 |---|---|---|
-| Going&nbsp;cold | Nothing extra, if you reply in the next 10 minutes | <img src="docs/images/field-purple.svg" alt="Purple" height="26"> |
+| Going cold | Nothing extra, if you reply in the next 10 minutes | <img src="docs/images/field-purple.svg" alt="Purple" height="26"> |
 | Cold | A full re-cache. Only flagged at 50,000 tokens or more | <img src="docs/images/field-orange.svg" alt="Orange" height="26"> |
 | Compacted | Little. Claude is now working from a summary, and there is nothing to be done about it | <img src="docs/images/field-slate.svg" alt="Slate" height="26"> |
 
