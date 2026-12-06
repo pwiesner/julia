@@ -387,16 +387,7 @@ struct PaletteView: View {
                                 .lineLimit(1)
                         }
 
-                        Spacer()
-
-                        HStack(spacing: 4) {
-                            Circle()
-                                .fill(theme.unread)
-                                .frame(width: 6, height: 6)
-                            Text("live")
-                        }
-                        .font(.system(size: 10))
-                        .foregroundStyle(.secondary)
+                        Spacer(minLength: 0)
                     }
 
                     if let message = window.agentAsk {

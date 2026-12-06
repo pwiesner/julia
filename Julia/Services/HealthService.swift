@@ -52,13 +52,13 @@ enum HealthService {
         }
         let hooks = (try? await TmuxService().globalHooks()) ?? ""
         guard hooks.contains("visits.log") else {
-            return Dependency(name: "visit hooks", rank: 2, level: .limited, detail: "only palette jumps rank")
+            return Dependency(name: "visit hooks", rank: 2, level: .limited, detail: "not installed — the window list only learns from palette jumps")
         }
         // Finding them installed is itself proof of a past grant, which
         // covers anyone who pressed the button before julia started
         // remembering that they had.
         VisitIngestService.isAuthorized = true
-        return Dependency(name: "visit hooks", rank: 2, level: .good, detail: "native switches feed frecency")
+        return Dependency(name: "visit hooks", rank: 2, level: .good, detail: "installed — the window list learns from every tmux switch")
     }
 
     /// True when the visit hooks aren't installed and could be — drives
@@ -100,13 +100,13 @@ enum HealthService {
                 rank: 1,
                 level: .good,
                 detail: reporting == 1
-                    ? "1 session reporting exact state"
-                    : "\(reporting) sessions reporting exact state"
+                    ? "installed — 1 session reporting"
+                    : "installed — \(reporting) sessions reporting"
             )
         } else if installed {
             Dependency(name: "beeper hooks", rank: 1, level: .good, detail: "installed — no sessions reporting yet")
         } else {
-            Dependency(name: "beeper hooks", rank: 1, level: .limited, detail: "not installed — agent state falls back to pane scraping")
+            Dependency(name: "beeper hooks", rank: 1, level: .limited, detail: "not installed — agent state is guessed from the screen")
         }
     }
 
