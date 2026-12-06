@@ -18,6 +18,11 @@ actor TranscriptService {
         /// writes). The window size isn't recorded, so this stays a raw
         /// count rather than a guessed-denominator percentage.
         var contextTokens: Int?
+        /// True when Claude Code compacted the conversation by itself
+        /// since the last human prompt: the agent now holds a summary of
+        /// the thread, not the thread, and the user hasn't been back
+        /// since. A compaction the user asked for doesn't count.
+        var compactedSincePrompt = false
     }
 
     private var cache: [String: (mtime: Date, summary: Summary)] = [:]
@@ -56,6 +61,18 @@ actor TranscriptService {
             guard let object = try? JSONSerialization.jsonObject(with: Data(line)) as? [String: Any],
                   object["isSidechain"] as? Bool != true else { continue }
             switch object["type"] as? String {
+            // Walking backwards, anything met before the last human
+            // prompt happened after it. The boundary also knows the
+            // context size the compaction left, which is truer than the
+            // last reply's usage from before it.
+            case "system" where summary.task == nil && object["subtype"] as? String == "compact_boundary":
+                let metadata = object["compactMetadata"] as? [String: Any]
+                if metadata?["trigger"] as? String != "manual" {
+                    summary.compactedSincePrompt = true
+                }
+                if summary.contextTokens == nil {
+                    summary.contextTokens = metadata?["postTokens"] as? Int
+                }
             case "user" where summary.task == nil:
                 summary.task = humanPrompt(from: object)
             case "assistant" where summary.contextTokens == nil:
@@ -74,7 +91,9 @@ actor TranscriptService {
     /// invocations, system reminders, and interrupt notices — none of
     /// which are the task.
     private static func humanPrompt(from object: [String: Any]) -> String? {
+        // A compaction's summary is recorded as a user entry too.
         guard object["isMeta"] as? Bool != true,
+              object["isCompactSummary"] as? Bool != true,
               let message = object["message"] as? [String: Any] else { return nil }
 
         let text: String

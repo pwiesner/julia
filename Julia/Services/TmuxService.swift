@@ -218,6 +218,9 @@ actor TmuxService {
         /// When the session's prompt cache goes cold, if its status line
         /// reports it.
         var cache: PromptCacheState?
+        /// Claude Code compacted the conversation by itself since the
+        /// user's last prompt.
+        var isCompacted = false
     }
 
     /// Classifies agent state for every candidate window. Sessions that
@@ -273,7 +276,8 @@ actor TmuxService {
                     paneId: session.tmuxPane,
                     task: summary?.task,
                     contextTokens: summary?.contextTokens,
-                    cache: PromptCacheService.state(sessionId: session.sessionId)
+                    cache: PromptCacheService.state(sessionId: session.sessionId),
+                    isCompacted: summary?.compactedSincePrompt ?? false
                 )
             }
         }
@@ -513,7 +517,8 @@ actor TmuxService {
                 ("@julia_mark", entry.mark),
                 ("@julia_name", entry.name),
                 ("@julia_next", entry.isNext ? "1" : ""),
-                ("@julia_cache", entry.isCacheClose ? "1" : "")
+                ("@julia_cache", entry.isCacheClose ? "1" : ""),
+                ("@julia_compacted", entry.isCompacted ? "1" : "")
             ]
             for (option, value) in options {
                 arguments += [";", "set-option", "-w", "-t", entry.windowId, option, value]

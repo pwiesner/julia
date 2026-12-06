@@ -237,7 +237,8 @@ final class AgentMonitorService {
                 windows: windows,
                 marks: marks,
                 next: next,
-                cacheClose: Set(statuses.filter { $0.value.cache?.isClose() == true }.keys)
+                cacheClose: Set(statuses.filter { $0.value.cache?.isClose() == true }.keys),
+                compacted: Set(statuses.filter(\.value.isCompacted).keys)
             ),
             go: StatusLineService.goText(
                 for: next,
