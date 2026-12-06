@@ -44,4 +44,21 @@ enum Design {
     /// colour; selected, the row takes the colour in full.
     static let cautionWashOpacity: Double = 0.2
     static let rowHorizontalPadding: Double = 10
+
+    // MARK: Switcher
+
+    /// Monospaced because the strip is the tmux bar's own drawing, and
+    /// the bar is terminal text.
+    static let switcherFont = Font.system(.body, design: .monospaced)
+    static let switcherSegmentHeight: Double = 40
+    /// The selected arrow stands this tall, a little proud of the row.
+    static let switcherSelectedHeight: Double = 48
+    static let switcherSegmentPadding: Double = 26
+    static let switcherChevronDepth: Double = 14
+    /// Negative: each arrow's notch sits over the point before it,
+    /// leaving a sliver of the surface between them.
+    static let switcherSegmentOverlap: Double = -11
+    static let switcherFooterHeight: Double = 18
+    static let switcherRimOpacity: Double = 0.3
+    static let switcherScrimOpacity: Double = 0.25
 }

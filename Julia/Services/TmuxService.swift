@@ -458,6 +458,14 @@ actor TmuxService {
         _ = try await execute(["switch-client", "-t", sessionName])
     }
 
+    /// The window the user's client is on right now, asked fresh. One
+    /// short tmux call, for when a scan's answer may be a moment old.
+    nonisolated func currentWindowId() async -> String? {
+        let output = try? await execute(["display-message", "-p", "#{window_id}"])
+        let id = output?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return id.isEmpty ? nil : id
+    }
+
     /// PID of the attached tmux client, the most recently active one if
     /// several are attached — the process whose ancestry leads to the
     /// terminal app hosting the user's session.

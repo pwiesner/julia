@@ -19,8 +19,18 @@ final class AgentMonitorService {
 
     var waitingCount: Int { waitingWindows.count }
 
+    /// Every window as of the last scan, with its agent's state filled
+    /// in. What the switcher draws from, so it never waits on a scan.
+    private(set) var windows: [TmuxWindow] = []
+
     /// Set by the app so waits can become system notifications.
     var notifications: NotificationService?
+
+    private let visitHistory: VisitHistoryService
+
+    init(visitHistory: VisitHistoryService) {
+        self.visitHistory = visitHistory
+    }
 
     private let tmuxService = TmuxService()
     private let beeperMonitor = BeeperMonitor()
@@ -112,19 +122,38 @@ final class AgentMonitorService {
 
     /// Switches to the unseen agent that has been waiting longest and marks
     /// it seen — the badge decrements immediately, and the next press
-    /// naturally moves to the next one in the queue.
-    func jumpToLongestWaiting() {
-        guard let target = nextWaiting else { return }
+    /// naturally moves to the next one in the queue. With nobody waiting
+    /// it goes back to the window the user was in before, so the key
+    /// always leads somewhere.
+    func jumpToNext() {
+        guard let target = nextWaiting ?? backTarget else { return }
+        jump(toSession: target.sessionName, windowIndex: target.index)
+    }
 
-        seenLedger.markSeen(target.id)
-        waitingWindows.removeAll { $0.id == target.id }
+    /// Windows in the order the user was last in them: the current one
+    /// first, then most recent visit first. Windows julia never saw a
+    /// visit to follow, by their own last activity.
+    /// - Parameter currentId: the current window when the caller has
+    ///   asked tmux more recently than the last scan did.
+    func recentWindows(currentId: String? = nil) -> [TmuxWindow] {
+        let currentId = currentId ?? windows.first(where: \.isCurrent)?.id
+        func rank(_ window: TmuxWindow) -> (Int, Date) {
+            if window.id == currentId { return (2, .distantFuture) }
+            if let visited = visitHistory.lastVisit(id: window.id) { return (1, visited) }
+            return (0, window.lastActivity ?? .distantPast)
+        }
+        return windows
+            .map { (window: $0, rank: rank($0)) }
+            .sorted { $0.rank > $1.rank }
+            .map(\.window)
+    }
 
-        Task {
-            try? await tmuxService.switchToWindow(
-                sessionName: target.sessionName,
-                windowIndex: target.index
-            )
-            await raiseTerminal()
+    /// Where the jump key goes when nobody is waiting: the window the
+    /// user was in before this one. Nil until julia has seen a visit —
+    /// a guess from pane activity isn't "back".
+    private var backTarget: TmuxWindow? {
+        recentWindows().first {
+            !$0.isCurrent && visitHistory.lastVisit(id: $0.id) != nil
         }
     }
 
@@ -142,6 +171,19 @@ final class AgentMonitorService {
         }
         let windows = sessions.flatMap(\.windows)
         let statuses = await tmuxService.agentActivities(in: windows)
+        self.windows = windows.map { window in
+            guard let status = statuses[window.id] else { return window }
+            var window = window
+            window.agentActivity = status.activity
+            window.agentMessage = status.message
+            window.agentSince = status.since
+            window.agentPaneId = status.paneId
+            window.agentTask = status.task
+            window.agentContextTokens = status.contextTokens
+            window.agentCache = status.cache
+            window.isAgentCompacted = status.isCompacted
+            return window
+        }
         let clientPid = await tmuxService.attachedClientPid()
         let terminalFrontmost = clientPid
             .map(TerminalFocusService.isTerminalFrontmost(hostingClientPid:)) ?? false
@@ -232,17 +274,19 @@ final class AgentMonitorService {
         // The same window the jump hotkey would pick, so the status line
         // never promises a different destination than the key delivers.
         let next = nextWaiting
+        let back = next == nil ? backTarget : nil
         await tmuxService.publishStatusLine(
             StatusLineService.entries(
                 windows: windows,
                 marks: marks,
-                next: next,
+                next: next ?? back,
                 cacheClose: Set(statuses.filter { $0.value.cache?.isClose() == true }.keys),
                 cold: Set(statuses.filter { $0.value.cache?.isCostlyCold() == true }.keys),
                 compacted: Set(statuses.filter(\.value.isCompacted).keys)
             ),
             go: StatusLineService.goText(
                 for: next,
+                back: back,
                 currentSession: windows.first(where: \.isCurrent)?.sessionName
             )
         )
@@ -346,12 +390,29 @@ final class AgentMonitorService {
             seenLedger.markSeen(target.id)
             waitingWindows.removeAll { $0.id == target.id }
         }
+        // Recorded here, not left to the tmux hooks: the order has to be
+        // right for the very next press, and without the hooks julia's
+        // own jumps are all it sees.
+        if let window = windows.first(where: {
+            $0.sessionName == sessionName && $0.index == windowIndex
+        }) {
+            // Without the hooks nothing ever recorded the window being
+            // left, and "back" would have nowhere to point.
+            if !VisitIngestService.isAuthorized,
+               let leaving = windows.first(where: \.isCurrent), leaving.id != window.id {
+                visitHistory.recordVisit(id: leaving.id, at: .now.addingTimeInterval(-1))
+            }
+            visitHistory.recordVisit(id: window.id)
+        }
         Task {
             try? await tmuxService.switchToWindow(
                 sessionName: sessionName,
                 windowIndex: windowIndex
             )
             await raiseTerminal()
+            // Which window is current just changed, and the status line
+            // and the next press both depend on it.
+            await scan()
         }
     }
 }

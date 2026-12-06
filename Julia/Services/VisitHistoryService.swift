@@ -48,6 +48,13 @@ final class VisitHistoryService {
         save()
     }
 
+    /// When the user was last there, for strict most-recent-first order
+    /// (the switcher, and the jump key's way back). The palette's
+    /// ranking also weighs how often; this deliberately does not.
+    func lastVisit(id: String) -> Date? {
+        visits[id]?.max()
+    }
+
     /// True if a visit to this id was recorded within the interval —
     /// measured in wall-clock, since it exists to catch hook echoes of
     /// records that just happened.

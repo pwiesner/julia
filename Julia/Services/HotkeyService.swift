@@ -9,6 +9,12 @@ final class HotkeyService {
     enum Slot: UInt32 {
         case togglePalette = 1
         case jumpToAgent = 2
+        case switcher = 3
+        /// The switcher's hotkey with Shift, stepping backwards.
+        case switcherBack = 4
+        /// Escape under the switcher's modifiers; bound only while the
+        /// switcher is up.
+        case switcherCancel = 5
     }
 
     // nonisolated(unsafe) so deinit (which is nonisolated) can access these.
@@ -19,20 +25,24 @@ final class HotkeyService {
     private nonisolated(unsafe) var actions: [UInt32: () -> Void] = [:]
     private nonisolated(unsafe) var eventHandler: EventHandlerRef?
 
-    func register(_ slot: Slot, hotkey: Hotkey, action: @escaping () -> Void) {
+    /// A nil hotkey keeps the action but binds no key yet; `update`
+    /// gives it one later.
+    func register(_ slot: Slot, hotkey: Hotkey?, action: @escaping () -> Void) {
         installHandlerIfNeeded()
         actions[slot.rawValue] = action
-        registerKey(hotkey, slot: slot)
+        update(slot, hotkey: hotkey)
     }
 
     /// Swaps a slot's binding, e.g. after the user records a new shortcut
-    /// in settings. The event handler stays installed.
-    func update(_ slot: Slot, hotkey: Hotkey) {
+    /// in settings; nil unbinds it. The event handler stays installed.
+    func update(_ slot: Slot, hotkey: Hotkey?) {
         if let ref = hotKeyRefs[slot.rawValue] {
             UnregisterEventHotKey(ref)
             hotKeyRefs[slot.rawValue] = nil
         }
-        registerKey(hotkey, slot: slot)
+        if let hotkey {
+            registerKey(hotkey, slot: slot)
+        }
     }
 
     func unregister() {

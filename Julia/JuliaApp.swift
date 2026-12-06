@@ -5,8 +5,9 @@ struct JuliaApp: App {
     @State private var viewModel: PaletteViewModel
     @State private var visitIngest: VisitIngestService
     @State private var paletteController = PaletteWindowController()
-    @State private var hotkeyService = HotkeyService()
-    @State private var agentMonitor = AgentMonitorService()
+    @State private var hotkeyService: HotkeyService
+    @State private var agentMonitor: AgentMonitorService
+    @State private var switcher: SwitcherController
     @State private var notificationService = NotificationService()
 
     @Environment(\.openSettings) private var openSettings
@@ -37,6 +38,13 @@ struct JuliaApp: App {
         let visitHistory = VisitHistoryService()
         _viewModel = State(initialValue: PaletteViewModel(visitHistory: visitHistory))
         _visitIngest = State(initialValue: VisitIngestService(history: visitHistory))
+        // The monitor shares it too: the switcher and the jump key's way
+        // back both go by where the user was last.
+        let hotkeys = HotkeyService()
+        let monitor = AgentMonitorService(visitHistory: visitHistory)
+        _hotkeyService = State(initialValue: hotkeys)
+        _agentMonitor = State(initialValue: monitor)
+        _switcher = State(initialValue: SwitcherController(monitor: monitor, hotkeys: hotkeys))
         setupHotkey()
     }
 
@@ -52,6 +60,19 @@ struct JuliaApp: App {
             }
             hotkeyService.register(.jumpToAgent, hotkey: .savedJumpToAgent) { [self] in
                 jumpToWaitingAgent()
+            }
+            let switcherHotkey = Hotkey.savedSwitcher
+            hotkeyService.register(.switcher, hotkey: switcherHotkey) { [switcher] in
+                switcher.step(reverse: false)
+            }
+            hotkeyService.register(.switcherBack, hotkey: switcherHotkey.shifted) { [switcher] in
+                switcher.step(reverse: true)
+            }
+            hotkeyService.register(.switcherCancel, hotkey: nil) { [switcher] in
+                switcher.cancel()
+            }
+            switcher.onBegin = { [paletteController] in
+                paletteController.hide()
             }
             notificationService.onJump = { [agentMonitor] sessionName, windowIndex in
                 agentMonitor.jump(toSession: sessionName, windowIndex: windowIndex)
@@ -70,7 +91,7 @@ struct JuliaApp: App {
 
     private func jumpToWaitingAgent() {
         paletteController.hide()
-        agentMonitor.jumpToLongestWaiting()
+        agentMonitor.jumpToNext()
     }
 
     private func showPalette() {
@@ -146,7 +167,7 @@ struct MenuBarView: View {
         }
         .keyboardShortcut(Hotkey.savedPalette.keyboardShortcut)
 
-        Button("Jump to Waiting Agent") {
+        Button("Jump to Waiting Agent, or Back") {
             onJumpToAgent()
         }
         .keyboardShortcut(Hotkey.savedJumpToAgent.keyboardShortcut)

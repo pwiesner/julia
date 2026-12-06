@@ -15,6 +15,18 @@ enum StatusLineService {
     static let permissionMark = "!"
     static let unreadMark = "✓"
 
+    /// The mark for an agent's state, for anything drawn to match the
+    /// status line. Nil for an agent at rest.
+    static func mark(for tone: AgentTone) -> String? {
+        switch tone {
+        case .working: workingMark
+        case .ask: askMark
+        case .permission: permissionMark
+        case .unread: unreadMark
+        case .idle: nil
+        }
+    }
+
     /// - Parameters:
     ///   - marks: state mark by window id, for windows that have one.
     ///   - next: the window the jump hotkey would go to, if any.
@@ -47,9 +59,16 @@ enum StatusLineService {
     /// and underlined there, so repeating its number reads as a second,
     /// competing window; only its question is worth the room. A target
     /// in another session isn't in the list at all, so it is named.
-    /// Empty when nothing needs the user.
-    static func goText(for next: TmuxWindow?, currentSession: String?) -> String {
-        guard let next else { return "" }
+    /// When nothing needs the user, it names the window the jump key
+    /// goes back to instead, so the key always says where it leads.
+    static func goText(for next: TmuxWindow?, back: TmuxWindow?, currentSession: String?) -> String {
+        guard let next else {
+            guard let back else { return "" }
+            let place = back.sessionName == currentSession
+                ? "\(back.index)"
+                : "\(back.sessionName):\(back.index)"
+            return sanitized("back to \(place) \(back.displayTitle)")
+        }
         let isOnScreen = next.sessionName == currentSession
         let reason: String? = if next.agentActivity == .waitingForPermission {
             isOnScreen ? nil : "needs permission"

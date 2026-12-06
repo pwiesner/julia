@@ -30,6 +30,13 @@
 		E01000042 /* HelpColumnView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000042 /* HelpColumnView.swift */; };
 		E01000043 /* KeycapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000043 /* KeycapView.swift */; };
 		E01000060 /* PaletteKeyHints.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000060 /* PaletteKeyHints.swift */; };
+		E01000067 /* SwitcherSegmentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000067 /* SwitcherSegmentView.swift */; };
+		E01000066 /* SwitcherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000066 /* SwitcherView.swift */; };
+		E01000069 /* SwitcherFooterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000069 /* SwitcherFooterView.swift */; };
+		E01000068 /* ChevronShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000068 /* ChevronShape.swift */; };
+		E01000065 /* SwitcherWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000065 /* SwitcherWindow.swift */; };
+		E01000064 /* SwitcherController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000064 /* SwitcherController.swift */; };
+		E01000063 /* SwitcherState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000063 /* SwitcherState.swift */; };
 		E01000045 /* HealthSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000045 /* HealthSectionView.swift */; };
 		E01000028 /* AgentMonitorService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000028 /* AgentMonitorService.swift */; };
 		E01000029 /* MenuBarLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000029 /* MenuBarLabel.swift */; };
@@ -81,6 +88,13 @@
 		E02000042 /* HelpColumnView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpColumnView.swift; sourceTree = "<group>"; };
 		E02000043 /* KeycapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeycapView.swift; sourceTree = "<group>"; };
 		E02000060 /* PaletteKeyHints.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaletteKeyHints.swift; sourceTree = "<group>"; };
+		E02000067 /* SwitcherSegmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitcherSegmentView.swift; sourceTree = "<group>"; };
+		E02000066 /* SwitcherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitcherView.swift; sourceTree = "<group>"; };
+		E02000069 /* SwitcherFooterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitcherFooterView.swift; sourceTree = "<group>"; };
+		E02000068 /* ChevronShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChevronShape.swift; sourceTree = "<group>"; };
+		E02000065 /* SwitcherWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitcherWindow.swift; sourceTree = "<group>"; };
+		E02000064 /* SwitcherController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitcherController.swift; sourceTree = "<group>"; };
+		E02000063 /* SwitcherState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwitcherState.swift; sourceTree = "<group>"; };
 		E02000045 /* HealthSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthSectionView.swift; sourceTree = "<group>"; };
 		E02000028 /* AgentMonitorService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentMonitorService.swift; sourceTree = "<group>"; };
 		E02000029 /* MenuBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarLabel.swift; sourceTree = "<group>"; };
@@ -167,6 +181,7 @@
 				E02000059 /* ThemeColors.swift */,
 				E02000052 /* StatusLineEntry.swift */,
 				E02000055 /* PromptCacheState.swift */,
+				E02000063 /* SwitcherState.swift */,
 				E02000004 /* TmuxCommand.swift */,
 			);
 			path = Models;
@@ -184,6 +199,7 @@
 				E02000050 /* WindowNameSuggester.swift */,
 				E02000053 /* StatusLineService.swift */,
 				E02000054 /* PromptCacheService.swift */,
+				E02000064 /* SwitcherController.swift */,
 				E02000051 /* ClaudeNamingService.swift */,
 				E02000044 /* HealthService.swift */,
 				E02000046 /* SeenLedgerService.swift */,
@@ -209,6 +225,11 @@
 				E02000042 /* HelpColumnView.swift */,
 				E02000043 /* KeycapView.swift */,
 				E02000060 /* PaletteKeyHints.swift */,
+				E02000067 /* SwitcherSegmentView.swift */,
+				E02000066 /* SwitcherView.swift */,
+				E02000069 /* SwitcherFooterView.swift */,
+				E02000068 /* ChevronShape.swift */,
+				E02000065 /* SwitcherWindow.swift */,
 				E02000045 /* HealthSectionView.swift */,
 				F02000001 /* TerminalPreviewView.swift */,
 			);
@@ -328,6 +349,13 @@
 				E01000042 /* HelpColumnView.swift in Sources */,
 				E01000043 /* KeycapView.swift in Sources */,
 				E01000060 /* PaletteKeyHints.swift in Sources */,
+				E01000067 /* SwitcherSegmentView.swift in Sources */,
+				E01000066 /* SwitcherView.swift in Sources */,
+				E01000069 /* SwitcherFooterView.swift in Sources */,
+				E01000068 /* ChevronShape.swift in Sources */,
+				E01000065 /* SwitcherWindow.swift in Sources */,
+				E01000064 /* SwitcherController.swift in Sources */,
+				E01000063 /* SwitcherState.swift in Sources */,
 				E01000045 /* HealthSectionView.swift in Sources */,
 				E01000024 /* Design.swift in Sources */,
 				E01000025 /* Hotkey.swift in Sources */,

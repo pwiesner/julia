@@ -7,6 +7,7 @@ struct SettingsView: View {
 
     @State private var paletteHotkey = Hotkey.savedPalette
     @State private var jumpHotkey = Hotkey.savedJumpToAgent
+    @State private var switcherHotkey = Hotkey.savedSwitcher
     @State private var recordingSlot: HotkeyService.Slot?
     @State private var recordingMonitor: Any?
     @AppStorage(PaletteAppearance.defaultsKey) private var appearanceRaw = PaletteAppearance.dark.rawValue
@@ -64,7 +65,8 @@ struct SettingsView: View {
 
             Section("Keyboard Shortcuts") {
                 recorderRow("Toggle Palette", slot: .togglePalette, current: paletteHotkey)
-                recorderRow("Jump to Waiting Agent", slot: .jumpToAgent, current: jumpHotkey)
+                recorderRow("Jump to Waiting Agent, or Back", slot: .jumpToAgent, current: jumpHotkey)
+                recorderRow("Switch Windows (hold)", slot: .switcher, current: switcherHotkey)
 
                 Text("Click a key, then press the new combination. It needs at least one of ⌘, ⌥, or ⌃. Press ⌘/ in the palette for the full keymap.")
                     .font(.callout)
@@ -143,7 +145,12 @@ struct SettingsView: View {
             jumpHotkey = recorded
             recorded.save(Hotkey.jumpToAgentDefaultsKey)
             hotkeyService?.update(.jumpToAgent, hotkey: recorded)
-        case nil:
+        case .switcher:
+            switcherHotkey = recorded
+            recorded.save(Hotkey.switcherDefaultsKey)
+            hotkeyService?.update(.switcher, hotkey: recorded)
+            hotkeyService?.update(.switcherBack, hotkey: recorded.shifted)
+        case .switcherBack, .switcherCancel, nil:
             break
         }
     }

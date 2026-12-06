@@ -38,7 +38,9 @@ struct HelpView: View {
         [
             ("Anywhere", [
                 (Hotkey.savedPalette.displayString, "toggle the palette"),
-                (Hotkey.savedJumpToAgent.displayString, "jump to the longest-waiting agent (press again for the next)")
+                (Hotkey.savedJumpToAgent.displayString, "jump to the longest-waiting agent, or back when none is waiting"),
+                (Hotkey.savedSwitcher.displayString, "hold and tap to step through recent windows, let go to land"),
+                ("⇧ / esc", "while switching: step backwards / cancel")
             ]),
             ("Tidy — type \"tidy\"", [
                 ("⌘⇧W", "wrap up the selected idle agent"),

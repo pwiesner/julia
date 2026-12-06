@@ -19,6 +19,9 @@ struct ThemeColors: Sendable {
     let secondaryText: Color?
     /// Section headings and branches; nil keeps them secondary.
     let link: Color?
+    /// The window you are in on the tmux status line, and so the one
+    /// the switcher would land on; nil keeps the Mac's accent colour.
+    let current: Color?
 
     let working: Color
     let ask: Color
@@ -39,6 +42,7 @@ struct ThemeColors: Sendable {
         text: nil,
         secondaryText: nil,
         link: nil,
+        current: nil,
         working: .orange,
         ask: .blue,
         unread: .green,
@@ -56,6 +60,7 @@ struct ThemeColors: Sendable {
         text: Color(.nordText),
         secondaryText: Color(.nordSecondaryText),
         link: Color(.nordLink),
+        current: Color(.nordAsk),
         working: Color(.nordWorking),
         ask: Color(.nordAsk),
         unread: Color(.nordUnread),

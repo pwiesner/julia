@@ -38,8 +38,39 @@ struct Hotkey: Codable, Equatable {
         self.init(
             keyCode: UInt32(event.keyCode),
             carbonModifiers: modifiers,
-            key: String(character).uppercased()
+            key: Self.namedKeys[Int(event.keyCode)] ?? String(character).uppercased()
         )
+    }
+
+    /// Keys whose character is whitespace and would display as nothing.
+    private static let namedKeys: [Int: String] = [
+        kVK_Tab: "⇥",
+        kVK_Space: "Space",
+        kVK_Return: "↩"
+    ]
+
+    /// The same key with Shift added, for stepping the switcher
+    /// backwards. Nil when the hotkey already uses Shift.
+    var shifted: Hotkey? {
+        guard carbonModifiers & UInt32(shiftKey) == 0 else { return nil }
+        return Hotkey(keyCode: keyCode, carbonModifiers: carbonModifiers | UInt32(shiftKey), key: key)
+    }
+
+    /// Escape under the same modifiers: what cancels the switcher while
+    /// its modifiers are still held.
+    var escape: Hotkey {
+        Hotkey(keyCode: UInt32(kVK_Escape), carbonModifiers: carbonModifiers & ~UInt32(shiftKey), key: "esc")
+    }
+
+    /// True while every modifier of this hotkey but Shift is physically
+    /// down, read from the keyboard's current state rather than from
+    /// events, which julia would need Accessibility permission to see.
+    var areModifiersHeld: Bool {
+        let flags = NSEvent.modifierFlags
+        if carbonModifiers & UInt32(cmdKey) != 0, !flags.contains(.command) { return false }
+        if carbonModifiers & UInt32(optionKey) != 0, !flags.contains(.option) { return false }
+        if carbonModifiers & UInt32(controlKey) != 0, !flags.contains(.control) { return false }
+        return true
     }
 
     /// "⌃⌥⇧⌘T"-style string in the standard macOS modifier order.
@@ -56,6 +87,7 @@ struct Hotkey: Codable, Equatable {
     /// character form (function keys and the like).
     var keyboardShortcut: KeyboardShortcut? {
         guard let character = key.lowercased().first else { return nil }
+        guard Self.namedKeys[Int(keyCode)] == nil else { return nil }
         var modifiers: SwiftUI.EventModifiers = []
         if carbonModifiers & UInt32(cmdKey) != 0 { modifiers.insert(.command) }
         if carbonModifiers & UInt32(shiftKey) != 0 { modifiers.insert(.shift) }
@@ -68,6 +100,13 @@ struct Hotkey: Codable, Equatable {
 
     static let paletteDefaultsKey = "globalHotkey"
     static let jumpToAgentDefaultsKey = "jumpToAgentHotkey"
+    static let switcherDefaultsKey = "switcherHotkey"
+
+    static let switcherDefault = Hotkey(
+        keyCode: UInt32(kVK_Tab),
+        carbonModifiers: UInt32(optionKey),
+        key: "⇥"
+    )
 
     static let jumpToAgentDefault = Hotkey(
         keyCode: UInt32(kVK_ANSI_J),
@@ -85,6 +124,7 @@ struct Hotkey: Codable, Equatable {
 
     static var savedPalette: Hotkey { saved(paletteDefaultsKey, defaultingTo: .default) }
     static var savedJumpToAgent: Hotkey { saved(jumpToAgentDefaultsKey, defaultingTo: .jumpToAgentDefault) }
+    static var savedSwitcher: Hotkey { saved(switcherDefaultsKey, defaultingTo: .switcherDefault) }
 
     func save(_ key: String) {
         if let data = try? JSONEncoder().encode(self) {
