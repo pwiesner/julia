@@ -131,7 +131,10 @@ struct PaletteItem: Identifiable, Sendable {
     let title: String
     let subtitle: String?
     let icon: String
-    var iconColor: Color? = nil
+    /// What an agent row's icon is saying; the theme colours it.
+    var tone: AgentTone? = nil
+    /// Washes the row: its agent is going cold or was compacted.
+    var caution: AgentCaution? = nil
     /// When set, a section header with this title renders above the row.
     var sectionTitle: String? = nil
     /// Stale rows render dimmed until hovered or selected.

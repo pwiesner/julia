@@ -5,8 +5,8 @@ import SwiftUI
 enum Design {
     // MARK: Chrome
 
-    static let windowCornerRadius: Double = 18
-    static let rowCornerRadius: Double = 9
+    static let windowCornerRadius: Double = 14
+    static let rowCornerRadius: Double = 6
     static let chipCornerRadius: Double = 6.5
     static let previewCornerRadius: Double = 10
 
@@ -22,10 +22,14 @@ enum Design {
 
     // MARK: Type scale
 
-    static let searchFont = Font.system(size: 17)
-    static let rowTitleFont = Font.system(size: 13, weight: .medium)
-    static let rowSubtitleFont = Font.system(size: 12)
-    static let sectionHeaderFont = Font.system(size: 10, weight: .semibold)
+    // Text styles, not point sizes, so the palette follows the user's
+    // text size the way gaff's and stagehand's do.
+    static let searchFont = Font.title3
+    static let rowTitleFont = Font.body
+    static let rowSubtitleFont = Font.callout
+    /// The line under a row's title, and the numbers on its right.
+    static let rowDetailFont = Font.subheadline
+    static let sectionHeaderFont = Font.subheadline.weight(.semibold)
     static let shortcutHintFont = Font.system(size: 10, design: .monospaced)
     static let sidebarTitleFont = Font.system(size: 13, weight: .medium)
     static let sidebarRowFont = Font.system(size: 12)
@@ -33,7 +37,11 @@ enum Design {
 
     // MARK: Metrics
 
-    static let iconChipSize: Double = 26
-    static let rowVerticalPadding: Double = 7
+    static let rowIconWidth: Double = 18
+    static let rowVerticalPadding: Double = 6
+    /// How strongly a going-cold or compacted row is washed with its
+    /// colour, and the outline that replaces the wash on the selected row.
+    static let cautionWashOpacity: Double = 0.2
+    static let cautionOutlineWidth: Double = 2
     static let rowHorizontalPadding: Double = 10
 }

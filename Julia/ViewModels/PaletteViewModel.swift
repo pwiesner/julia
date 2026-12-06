@@ -474,7 +474,8 @@ final class PaletteViewModel {
             title: "\(session.name):\(window.index) \(window.displayTitle)",
             subtitle: nil,
             icon: window.agentGlyph ?? "macwindow",
-            iconColor: window.agentGlyphColor,
+            tone: window.agentTone,
+            caution: window.agentCaution,
             isStale: window.isStale,
             titleAccessory: accessory.isEmpty ? nil : accessory,
             detail: detail,
@@ -684,6 +685,8 @@ final class PaletteViewModel {
                     window.agentPaneId = status?.paneId
                     window.agentTask = status?.task
                     window.agentContextTokens = status?.contextTokens
+                    window.agentCache = status?.cache
+                    window.isAgentCompacted = status?.isCompacted ?? false
                     window.foregroundCommandLine = window.panePid.flatMap { commandLines[$0] }
                     return window
                 }
@@ -725,6 +728,8 @@ final class PaletteViewModel {
                 window.agentPaneId = old.agentPaneId
                 window.agentTask = old.agentTask
                 window.agentContextTokens = old.agentContextTokens
+                window.agentCache = old.agentCache
+                window.isAgentCompacted = old.isAgentCompacted
                 window.foregroundCommandLine = old.foregroundCommandLine
                 return window
             }

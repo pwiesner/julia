@@ -47,6 +47,11 @@ struct TmuxWindow: Identifiable, Hashable, Sendable {
     /// through beeper. A raw count: the model's window size isn't
     /// knowable here, so no percentage.
     var agentContextTokens: Int?
+    /// When the agent's prompt cache expires, if its status line says.
+    var agentCache: PromptCacheState?
+    /// Claude Code compacted the conversation by itself since the user's
+    /// last prompt.
+    var isAgentCompacted = false
 
     init(
         id: String,
@@ -234,17 +239,31 @@ struct TmuxWindow: Identifiable, Hashable, Sendable {
         }
     }
 
-    var agentGlyphColor: Color? {
+    /// The icon's meaning as a role; the theme picks the colour. Nil for
+    /// windows without an agent.
+    var agentTone: AgentTone? {
         switch agentActivity {
-        case .working: .orange
-        case .waitingForPermission: isAwaitingUser ? .red : .secondary
+        case .working: .working
+        case .waitingForPermission: isAwaitingUser ? .permission : .idle
         case .waitingForInput:
             if isAwaitingUser {
-                isUnreadReply ? .green : .blue
+                isUnreadReply ? .unread : .ask
             } else {
-                .secondary
+                .idle
             }
-        case nil: isAgentRunning ? .orange : nil
+        case nil: isAgentRunning ? .working : nil
+        }
+    }
+
+    /// What the user should know before replying: the cache deadline
+    /// first, since it is the one with a clock on it.
+    var agentCaution: AgentCaution? {
+        if agentCache?.isClose() == true {
+            .goingCold
+        } else if isAgentCompacted {
+            .compacted
+        } else {
+            nil
         }
     }
 

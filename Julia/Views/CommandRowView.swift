@@ -1,80 +1,66 @@
 import SwiftUI
 
+/// One palette row, in the shape of gaff's and stagehand's Go to rows:
+/// a state icon, the title with its context beside it, one detail line,
+/// and quiet numbers on the right. A going-cold or compacted agent
+/// washes the whole row in that state's colour, the same field colour
+/// its window has on the tmux status line.
 struct CommandRowView: View {
     let item: PaletteItem
     let isSelected: Bool
     var shortcutHint: String? = nil
 
     @State private var isHovered = false
+    @Environment(\.themeColors) private var theme
 
     var body: some View {
-        HStack(spacing: 10) {
-            // When selected, the chip flips to solid white so the glyph can
-            // keep its state color — a blue "waiting" bubble must stay blue
-            // on the blue selection, not wash out to white.
-            RoundedRectangle(cornerRadius: Design.chipCornerRadius)
-                .fill(isSelected ? AnyShapeStyle(.white.opacity(0.9)) : AnyShapeStyle(.primary.opacity(0.06)))
-                .frame(width: Design.iconChipSize, height: Design.iconChipSize)
-                .overlay {
-                    Image(systemName: item.icon)
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(iconStyle)
-                }
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Image(systemName: item.icon)
+                .foregroundStyle(iconStyle)
+                .frame(width: Design.rowIconWidth)
+                .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 2) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(item.title)
                         .font(Design.rowTitleFont)
-                        .foregroundStyle(isSelected ? .white : .primary)
                         .lineLimit(1)
                         .truncationMode(.tail)
 
                     if let accessory = item.titleAccessory {
-                        // Secondary, not tertiary: stale rows dim to half
-                        // opacity on top of this, and tertiary × dimming
-                        // is unreadable.
                         Text(accessory)
                             .font(Design.rowSubtitleFont)
-                            .foregroundStyle(isSelected ? AnyShapeStyle(.white.opacity(0.7)) : AnyShapeStyle(.secondary))
+                            .foregroundStyle(quietStyle)
                             .lineLimit(1)
                     }
                 }
 
                 if let subtitle = item.subtitle {
                     Text(subtitle)
-                        .font(Design.rowSubtitleFont)
-                        .foregroundStyle(isSelected ? .white.opacity(0.8) : .secondary)
+                        .font(Design.rowDetailFont)
+                        .foregroundStyle(quietStyle)
                         .lineLimit(1)
                         .truncationMode(.tail)
                 }
 
                 if let detail = item.detail {
                     Text(detail.text)
-                        .font(detail.kind == .task ? Design.rowSubtitleFont.italic() : Design.rowSubtitleFont)
+                        .font(detail.kind == .task ? Design.rowDetailFont.italic() : Design.rowDetailFont)
                         .foregroundStyle(detailStyle(for: detail.kind))
                         .lineLimit(1)
                         .truncationMode(.tail)
                 }
             }
 
-            Spacer()
+            Spacer(minLength: 10)
 
-            if item.trailingPrimary != nil || item.trailingSecondary != nil {
-                VStack(alignment: .trailing, spacing: 2) {
-                    if let primary = item.trailingPrimary {
-                        Text(primary)
-                            .font(Design.rowSubtitleFont)
-                            .foregroundStyle(isSelected ? AnyShapeStyle(.white.opacity(0.8)) : AnyShapeStyle(.secondary))
-                    }
-                    if let secondary = item.trailingSecondary {
-                        Text(secondary)
-                            .font(Design.rowSubtitleFont)
-                            .monospacedDigit()
-                            .foregroundStyle(isSelected ? AnyShapeStyle(.white.opacity(0.6)) : AnyShapeStyle(.tertiary))
-                    }
-                }
-                .lineLimit(1)
-                .fixedSize()
+            if let trailing {
+                Text(trailing)
+                    .font(Design.rowDetailFont)
+                    .monospacedDigit()
+                    .foregroundStyle(quietStyle)
+                    .lineLimit(1)
+                    .fixedSize()
             }
 
             if let shortcutHint {
@@ -85,29 +71,57 @@ struct CommandRowView: View {
         }
         .padding(.horizontal, Design.rowHorizontalPadding)
         .padding(.vertical, Design.rowVerticalPadding)
-        .background {
-            RoundedRectangle(cornerRadius: Design.rowCornerRadius)
-                .fill(rowFill)
+        .foregroundStyle(isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
+        .background(rowFill, in: .rect(cornerRadius: Design.rowCornerRadius))
+        .overlay {
+            // The selection takes the row's fill, so on a selected row
+            // the caution moves to an outline rather than disappearing.
+            if isSelected, let caution = item.caution {
+                RoundedRectangle(cornerRadius: Design.rowCornerRadius)
+                    .strokeBorder(theme.color(for: caution), lineWidth: Design.cautionOutlineWidth)
+            }
         }
         .opacity(item.isStale && !isSelected && !isHovered ? 0.5 : 1)
-        .contentShape(Rectangle())
+        .contentShape(.rect)
         .onHover { isHovered = $0 }
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(cautionLabel)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
-    /// Asks glow orange even on selection — they're why you're looking.
-    /// Tasks and plumbing stay quiet.
+    /// "2m · 212K ctx": recency and context size on one line.
+    private var trailing: String? {
+        let parts = [item.trailingPrimary, item.trailingSecondary].compactMap(\.self)
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
+    /// The wash is colour alone on screen; VoiceOver gets the words.
+    private var cautionLabel: String {
+        switch item.caution {
+        case .goingCold: "Prompt cache about to go cold"
+        case .compacted: "Compacted since your last prompt"
+        case nil: ""
+        }
+    }
+
+    private var quietStyle: AnyShapeStyle {
+        isSelected ? AnyShapeStyle(.white.opacity(0.85)) : AnyShapeStyle(.secondary)
+    }
+
+    /// An ask takes the ask colour, so the question reads as the reason
+    /// the row is there. Tasks and plumbing stay quiet.
     private func detailStyle(for kind: PaletteItem.Detail.Kind) -> AnyShapeStyle {
         switch kind {
-        case .ask: AnyShapeStyle(Color.orange)
-        case .task, .plain: isSelected ? AnyShapeStyle(.white.opacity(0.8)) : AnyShapeStyle(.secondary)
+        case .ask: isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(theme.ask)
+        case .task, .plain: quietStyle
         }
     }
 
     private var iconStyle: AnyShapeStyle {
-        if let color = item.iconColor {
+        if isSelected {
+            AnyShapeStyle(.white)
+        } else if let color = item.tone.flatMap(theme.color(for:)) {
             AnyShapeStyle(color)
-        } else if isSelected {
-            AnyShapeStyle(Color.accentColor)
         } else {
             AnyShapeStyle(.secondary)
         }
@@ -115,7 +129,9 @@ struct CommandRowView: View {
 
     private var rowFill: AnyShapeStyle {
         if isSelected {
-            AnyShapeStyle(Color.accentColor)
+            AnyShapeStyle(theme.accent ?? .accentColor)
+        } else if let caution = item.caution {
+            AnyShapeStyle(theme.color(for: caution).opacity(Design.cautionWashOpacity))
         } else if isHovered {
             AnyShapeStyle(.primary.opacity(0.05))
         } else {

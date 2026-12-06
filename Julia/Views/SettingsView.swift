@@ -10,6 +10,7 @@ struct SettingsView: View {
     @State private var recordingSlot: HotkeyService.Slot?
     @State private var recordingMonitor: Any?
     @AppStorage(PaletteAppearance.defaultsKey) private var appearanceRaw = PaletteAppearance.dark.rawValue
+    @AppStorage(Theme.defaultsKey) private var themeRaw = Theme.system.rawValue
     @AppStorage(NotificationMode.defaultsKey) private var notificationModeRaw = NotificationMode.permissionRequests.rawValue
     @AppStorage(NudgeDelay.defaultsKey) private var nudgeDelayRaw = NudgeDelay.oneMinute.rawValue
 
@@ -25,6 +26,13 @@ struct SettingsView: View {
                 Picker("Appearance", selection: $appearanceRaw) {
                     ForEach(PaletteAppearance.allCases) { appearance in
                         Text(appearance.label).tag(appearance.rawValue)
+                    }
+                }
+                .pickerStyle(.segmented)
+
+                Picker("Theme", selection: $themeRaw) {
+                    ForEach(Theme.allCases) { theme in
+                        Text(theme.title).tag(theme.rawValue)
                     }
                 }
                 .pickerStyle(.segmented)

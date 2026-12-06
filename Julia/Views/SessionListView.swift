@@ -27,6 +27,7 @@ struct SessionRowView: View {
     let onSelectWindow: (String, Int) -> Void
 
     @State private var isExpanded = true
+    @Environment(\.themeColors) private var theme
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
@@ -48,7 +49,7 @@ struct SessionRowView: View {
 
                     Image(systemName: session.isAttached ? "terminal.fill" : "terminal")
                         .font(.system(size: 12, weight: session.isAttached ? .semibold : .regular))
-                        .foregroundStyle(session.isAttached ? Color(red: 0.639, green: 0.745, blue: 0.549) : .secondary)
+                        .foregroundStyle(session.isAttached ? AnyShapeStyle(theme.unread) : AnyShapeStyle(.secondary))
 
                     VStack(alignment: .leading, spacing: 1) {
                         Text(session.name)
@@ -97,6 +98,7 @@ struct SessionRowView: View {
 struct WindowRowView: View {
     let window: TmuxWindow
     let onSelect: () -> Void
+    @Environment(\.themeColors) private var theme
 
     var body: some View {
         Button(action: onSelect) {
@@ -109,7 +111,7 @@ struct WindowRowView: View {
 
                 Image(systemName: window.agentGlyph ?? "macwindow")
                     .font(.system(size: 10))
-                    .foregroundStyle(window.agentGlyphColor ?? (window.isActive ? .blue : .secondary))
+                    .foregroundStyle(iconStyle)
                     .accessibilityLabel(window.agentStatusText.map { "Claude: \($0)" } ?? "")
 
                 Text(window.displayName)
@@ -120,7 +122,7 @@ struct WindowRowView: View {
                 if window.isActive {
                     Image(systemName: "asterisk")
                         .font(.system(size: 8))
-                        .foregroundStyle(.blue)
+                        .foregroundStyle(theme.accent ?? .accentColor)
                 }
 
                 Spacer()
@@ -141,6 +143,18 @@ struct WindowRowView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+    }
+
+    /// An agent's state colour; otherwise the accent on each session's
+    /// active window and quiet on the rest.
+    private var iconStyle: AnyShapeStyle {
+        if let color = window.agentTone.flatMap(theme.color(for:)) {
+            AnyShapeStyle(color)
+        } else if window.isActive, window.agentTone == nil {
+            AnyShapeStyle(theme.accent ?? .accentColor)
+        } else {
+            AnyShapeStyle(.secondary)
+        }
     }
 }
 

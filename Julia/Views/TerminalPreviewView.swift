@@ -7,6 +7,7 @@ import SwiftUI
 /// walk its public buffer cell-by-cell to build a SwiftUI AttributedString.
 struct TerminalPreviewView: View {
     let capture: TmuxService.PaneCapture
+    @Environment(\.themeColors) private var theme
 
     private static let fontSize: CGFloat = 8
 
@@ -30,16 +31,29 @@ struct TerminalPreviewView: View {
                 .padding(8)
         }
         .defaultScrollAnchor(.bottomLeading)
-        .background(Color.black)
+        .background(background)
+    }
+
+    /// A theme's terminal sits on its darker step with the theme's own
+    /// text colour, so the preview belongs to the palette around it
+    /// instead of punching a black hole in it. Colours the pane set
+    /// itself are kept as they are.
+    private var background: SwiftUI.Color {
+        theme.column ?? .black
     }
 
     private var rendered: AttributedString {
-        TerminalRenderer.render(capture)
+        TerminalRenderer.render(capture, text: theme.text ?? .white, background: background)
     }
 }
 
 private enum TerminalRenderer {
-    static func render(_ capture: TmuxService.PaneCapture) -> AttributedString {
+    /// - Parameters:
+    ///   - text: the colour for cells that use the terminal's default
+    ///     foreground.
+    ///   - background: what the view draws behind the text; only needed
+    ///     for cells that swap foreground and background.
+    static func render(_ capture: TmuxService.PaneCapture, text: SwiftUI.Color, background: SwiftUI.Color) -> AttributedString {
         var options = TerminalOptions.default
         options.cols = capture.cols
         options.rows = capture.rows
@@ -62,11 +76,11 @@ private enum TerminalRenderer {
                 if char == "\0" || char == "\u{0}" { continue }
 
                 var run = AttributedString(String(char))
-                run.foregroundColor = swiftUIColor(from: cell.attribute.fg, isBackground: false)
+                run.foregroundColor = swiftUIColor(from: cell.attribute.fg, isBackground: false, text: text, background: background)
                 if case .defaultInvertedColor = cell.attribute.bg {
                     // Default background — don't paint, let the view's bg show through.
                 } else {
-                    run.backgroundColor = swiftUIColor(from: cell.attribute.bg, isBackground: true)
+                    run.backgroundColor = swiftUIColor(from: cell.attribute.bg, isBackground: true, text: text, background: background)
                 }
                 result.append(run)
             }
@@ -75,12 +89,17 @@ private enum TerminalRenderer {
         return result
     }
 
-    private static func swiftUIColor(from color: Attribute.Color, isBackground: Bool) -> SwiftUI.Color {
+    private static func swiftUIColor(
+        from color: Attribute.Color,
+        isBackground: Bool,
+        text: SwiftUI.Color,
+        background: SwiftUI.Color
+    ) -> SwiftUI.Color {
         switch color {
         case .defaultColor:
-            return isBackground ? .black : .white
+            return isBackground ? background : text
         case .defaultInvertedColor:
-            return isBackground ? .white : .black
+            return isBackground ? text : background
         case .trueColor(let r, let g, let b):
             return SwiftUI.Color(red: Double(r) / 255.0, green: Double(g) / 255.0, blue: Double(b) / 255.0)
         case .ansi256(let code):

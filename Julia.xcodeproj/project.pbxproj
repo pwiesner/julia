@@ -29,6 +29,7 @@
 		E01000048 /* TerminalFocusService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000048 /* TerminalFocusService.swift */; };
 		E01000042 /* HelpColumnView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000042 /* HelpColumnView.swift */; };
 		E01000043 /* KeycapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000043 /* KeycapView.swift */; };
+		E01000060 /* PaletteKeyHints.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000060 /* PaletteKeyHints.swift */; };
 		E01000045 /* HealthSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000045 /* HealthSectionView.swift */; };
 		E01000028 /* AgentMonitorService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000028 /* AgentMonitorService.swift */; };
 		E01000029 /* MenuBarLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000029 /* MenuBarLabel.swift */; };
@@ -38,6 +39,10 @@
 		E01000027 /* PaletteAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000027 /* PaletteAppearance.swift */; };
 		E01000032 /* NotificationMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000032 /* NotificationMode.swift */; };
 		E01000049 /* NudgeDelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000049 /* NudgeDelay.swift */; };
+		E01000056 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000056 /* Theme.swift */; };
+		E01000057 /* AgentTone.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000057 /* AgentTone.swift */; };
+		E01000058 /* AgentCaution.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000058 /* AgentCaution.swift */; };
+		E01000059 /* ThemeColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000059 /* ThemeColors.swift */; };
 		E01000052 /* StatusLineEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000052 /* StatusLineEntry.swift */; };
 		E01000055 /* PromptCacheState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000055 /* PromptCacheState.swift */; };
 		E01000033 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000033 /* NotificationService.swift */; };
@@ -74,6 +79,7 @@
 		E02000048 /* TerminalFocusService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalFocusService.swift; sourceTree = "<group>"; };
 		E02000042 /* HelpColumnView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpColumnView.swift; sourceTree = "<group>"; };
 		E02000043 /* KeycapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeycapView.swift; sourceTree = "<group>"; };
+		E02000060 /* PaletteKeyHints.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaletteKeyHints.swift; sourceTree = "<group>"; };
 		E02000045 /* HealthSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthSectionView.swift; sourceTree = "<group>"; };
 		E02000028 /* AgentMonitorService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentMonitorService.swift; sourceTree = "<group>"; };
 		E02000029 /* MenuBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarLabel.swift; sourceTree = "<group>"; };
@@ -83,6 +89,10 @@
 		E02000027 /* PaletteAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaletteAppearance.swift; sourceTree = "<group>"; };
 		E02000032 /* NotificationMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationMode.swift; sourceTree = "<group>"; };
 		E02000049 /* NudgeDelay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NudgeDelay.swift; sourceTree = "<group>"; };
+		E02000056 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		E02000057 /* AgentTone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentTone.swift; sourceTree = "<group>"; };
+		E02000058 /* AgentCaution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentCaution.swift; sourceTree = "<group>"; };
+		E02000059 /* ThemeColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeColors.swift; sourceTree = "<group>"; };
 		E02000052 /* StatusLineEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusLineEntry.swift; sourceTree = "<group>"; };
 		E02000055 /* PromptCacheState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptCacheState.swift; sourceTree = "<group>"; };
 		E02000033 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
@@ -148,6 +158,10 @@
 				E02000027 /* PaletteAppearance.swift */,
 				E02000032 /* NotificationMode.swift */,
 				E02000049 /* NudgeDelay.swift */,
+				E02000056 /* Theme.swift */,
+				E02000057 /* AgentTone.swift */,
+				E02000058 /* AgentCaution.swift */,
+				E02000059 /* ThemeColors.swift */,
 				E02000052 /* StatusLineEntry.swift */,
 				E02000055 /* PromptCacheState.swift */,
 				E02000004 /* TmuxCommand.swift */,
@@ -191,6 +205,7 @@
 				E02000034 /* HelpView.swift */,
 				E02000042 /* HelpColumnView.swift */,
 				E02000043 /* KeycapView.swift */,
+				E02000060 /* PaletteKeyHints.swift */,
 				E02000045 /* HealthSectionView.swift */,
 				F02000001 /* TerminalPreviewView.swift */,
 			);
@@ -309,12 +324,17 @@
 				E01000034 /* HelpView.swift in Sources */,
 				E01000042 /* HelpColumnView.swift in Sources */,
 				E01000043 /* KeycapView.swift in Sources */,
+				E01000060 /* PaletteKeyHints.swift in Sources */,
 				E01000045 /* HealthSectionView.swift in Sources */,
 				E01000024 /* Design.swift in Sources */,
 				E01000025 /* Hotkey.swift in Sources */,
 				E01000027 /* PaletteAppearance.swift in Sources */,
 				E01000032 /* NotificationMode.swift in Sources */,
 				E01000049 /* NudgeDelay.swift in Sources */,
+				E01000056 /* Theme.swift in Sources */,
+				E01000057 /* AgentTone.swift in Sources */,
+				E01000058 /* AgentCaution.swift in Sources */,
+				E01000059 /* ThemeColors.swift in Sources */,
 				E01000052 /* StatusLineEntry.swift in Sources */,
 				E01000055 /* PromptCacheState.swift in Sources */,
 				E01000033 /* NotificationService.swift in Sources */,

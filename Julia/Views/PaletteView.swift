@@ -6,6 +6,11 @@ struct PaletteView: View {
 
     @FocusState private var isSearchFocused: Bool
     @AppStorage("isSidebarVisible") private var isSidebarVisible = false
+    @AppStorage(Theme.defaultsKey) private var themeRaw = Theme.system.rawValue
+
+    private var theme: ThemeColors {
+        (Theme(rawValue: themeRaw) ?? .system).colors
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -29,15 +34,23 @@ struct PaletteView: View {
                     previewPane
                 }
             }
+            if !isShowingHelp {
+                Divider()
+                PaletteKeyHints(tabTarget: viewModel.browseList == .agents ? "Windows" : "Agents")
+            }
         }
         .frame(width: 1100, height: 620)
         .background { quickJumpShortcuts }
-        .background(.thickMaterial)
+        // A theme's text colours become the palette's primary and
+        // secondary, so every view below keeps asking for those.
+        .foregroundStyle(theme.text ?? .primary, theme.secondaryText ?? .secondary)
+        .background(theme.surface.map(AnyShapeStyle.init) ?? AnyShapeStyle(.thickMaterial))
         .clipShape(.rect(cornerRadius: Design.windowCornerRadius))
         .overlay {
             RoundedRectangle(cornerRadius: Design.windowCornerRadius)
-                .strokeBorder(Design.panelRim, lineWidth: 1)
+                .strokeBorder(theme.surface == nil ? AnyShapeStyle(Design.panelRim) : AnyShapeStyle(.separator), lineWidth: 1)
         }
+        .environment(\.themeColors, theme)
         .onAppear {
             viewModel.mode = .browsing
             viewModel.browseList = viewModel.takePendingBrowseList() ?? .windows
@@ -212,8 +225,15 @@ struct PaletteView: View {
                 }
                 .buttonStyle(.plain)
             }
+
+            // How many rows the list holds, as gaff and stagehand show.
+            Text(viewModel.filteredItems.count, format: .number)
+                .font(Design.rowDetailFont)
+                .foregroundStyle(.secondary)
+                .monospacedDigit()
+                .accessibilityLabel("\(viewModel.filteredItems.count) rows")
         }
-        .padding(16)
+        .padding(12)
     }
 
     private func screenSelectHint(_ key: String, _ name: String) -> some View {
@@ -243,12 +263,10 @@ struct PaletteView: View {
     private func sectionHeader(_ title: String) -> some View {
         Text(title)
             .font(Design.sectionHeaderFont)
-            .foregroundStyle(.secondary)
-            .textCase(.uppercase)
-            .tracking(1.2)
+            .foregroundStyle(theme.link.map(AnyShapeStyle.init) ?? AnyShapeStyle(.secondary))
             .padding(.horizontal, 14)
-            .padding(.top, 10)
-            .padding(.bottom, 6)
+            .padding(.top, 8)
+            .padding(.bottom, 4)
     }
 
     private var sessionSidebar: some View {
@@ -280,6 +298,8 @@ struct PaletteView: View {
             }
         }
         .frame(width: 220)
+        .frame(maxHeight: .infinity, alignment: .top)
+        .background(theme.column ?? .clear)
     }
 
     private var commandList: some View {
@@ -323,7 +343,7 @@ struct PaletteView: View {
                                 }
                             }
                         }
-                        .padding(8)
+                        .padding(6)
                     }
                     .onChange(of: viewModel.selectedIndex) { _, newValue in
                         let items = viewModel.filteredItems
@@ -369,7 +389,7 @@ struct PaletteView: View {
 
                         HStack(spacing: 4) {
                             Circle()
-                                .fill(.green)
+                                .fill(theme.unread)
                                 .frame(width: 6, height: 6)
                             Text("live")
                         }
