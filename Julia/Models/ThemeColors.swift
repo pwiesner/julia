@@ -25,6 +25,10 @@ struct ThemeColors: Sendable {
     let unread: Color
     let permission: Color
     let goingCold: Color
+    /// Cold with a costly re-cache: the warning colour, since a reply
+    /// costs money.
+    let cold: Color
+    /// Compacted: deliberately calm. It can't be undone, only known.
     let compacted: Color
 
     static let system = ThemeColors(
@@ -40,7 +44,8 @@ struct ThemeColors: Sendable {
         unread: .green,
         permission: .red,
         goingCold: .purple,
-        compacted: .brown
+        cold: .brown,
+        compacted: .gray
     )
 
     static let nord = ThemeColors(
@@ -55,7 +60,8 @@ struct ThemeColors: Sendable {
         ask: Color(.nordAsk),
         unread: Color(.nordUnread),
         permission: Color(.nordPermission),
-        goingCold: Color(.nordCold),
+        goingCold: Color(.nordGoingCold),
+        cold: Color(.nordCold),
         compacted: Color(.nordCompacted)
     )
 
@@ -73,6 +79,7 @@ struct ThemeColors: Sendable {
     func color(for caution: AgentCaution) -> Color {
         switch caution {
         case .goingCold: goingCold
+        case .cold: cold
         case .compacted: compacted
         }
     }

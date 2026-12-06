@@ -14,11 +14,24 @@ struct PromptCacheState: Sendable, Hashable {
     static let closeWindow: TimeInterval = 10 * 60
     /// How long before expiry julia posts a notification.
     static let warningWindow: TimeInterval = 5 * 60
+    /// A cold cache is only worth flagging when re-caching it costs
+    /// something: below this, a reply to a cold session is small change.
+    static let costlyRecacheTokens = 50_000
 
     func timeLeft(now: Date = .now) -> TimeInterval? {
         guard isWarm else { return nil }
         let left = expiresAt.timeIntervalSince(now)
         return left > 0 ? left : nil
+    }
+
+    func isCold(now: Date = .now) -> Bool {
+        !isWarm || expiresAt <= now
+    }
+
+    /// Cold, with enough conversation left that the next reply pays to
+    /// write it all to the cache again.
+    func isCostlyCold(now: Date = .now) -> Bool {
+        isCold(now: now) && (recacheTokens ?? 0) >= Self.costlyRecacheTokens
     }
 
     /// Still warm, but not for long.

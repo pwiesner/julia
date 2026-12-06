@@ -66,21 +66,13 @@ struct CommandRowView: View {
             if let shortcutHint {
                 Text(shortcutHint)
                     .font(Design.shortcutHintFont)
-                    .foregroundStyle(isSelected ? AnyShapeStyle(.white.opacity(0.6)) : AnyShapeStyle(.tertiary))
+                    .foregroundStyle(isSelected ? AnyShapeStyle(selectedInk.opacity(0.6)) : AnyShapeStyle(.tertiary))
             }
         }
         .padding(.horizontal, Design.rowHorizontalPadding)
         .padding(.vertical, Design.rowVerticalPadding)
-        .foregroundStyle(isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
+        .foregroundStyle(isSelected ? AnyShapeStyle(selectedInk) : AnyShapeStyle(.primary))
         .background(rowFill, in: .rect(cornerRadius: Design.rowCornerRadius))
-        .overlay {
-            // The selection takes the row's fill, so on a selected row
-            // the caution moves to an outline rather than disappearing.
-            if isSelected, let caution = item.caution {
-                RoundedRectangle(cornerRadius: Design.rowCornerRadius)
-                    .strokeBorder(theme.color(for: caution), lineWidth: Design.cautionOutlineWidth)
-            }
-        }
         .opacity(item.isStale && !isSelected && !isHovered ? 0.5 : 1)
         .contentShape(.rect)
         .onHover { isHovered = $0 }
@@ -99,27 +91,34 @@ struct CommandRowView: View {
     private var cautionLabel: String {
         switch item.caution {
         case .goingCold: "Prompt cache about to go cold"
+        case .cold: "Prompt cache cold, reply re-caches the conversation"
         case .compacted: "Compacted since your last prompt"
         case nil: ""
         }
     }
 
     private var quietStyle: AnyShapeStyle {
-        isSelected ? AnyShapeStyle(.white.opacity(0.85)) : AnyShapeStyle(.secondary)
+        isSelected ? AnyShapeStyle(selectedInk.opacity(0.85)) : AnyShapeStyle(.secondary)
+    }
+
+    /// Text on the selected row: white on the accent, dark on a caution
+    /// colour, which is too light to carry white.
+    private var selectedInk: Color {
+        item.caution == nil ? .white : (theme.surface ?? .black)
     }
 
     /// An ask takes the ask colour, so the question reads as the reason
     /// the row is there. Tasks and plumbing stay quiet.
     private func detailStyle(for kind: PaletteItem.Detail.Kind) -> AnyShapeStyle {
         switch kind {
-        case .ask: isSelected ? AnyShapeStyle(.white) : AnyShapeStyle(theme.ask)
+        case .ask: isSelected ? AnyShapeStyle(selectedInk) : AnyShapeStyle(theme.ask)
         case .task, .plain: quietStyle
         }
     }
 
     private var iconStyle: AnyShapeStyle {
         if isSelected {
-            AnyShapeStyle(.white)
+            AnyShapeStyle(selectedInk)
         } else if let color = item.tone.flatMap(theme.color(for:)) {
             AnyShapeStyle(color)
         } else {
@@ -128,7 +127,11 @@ struct CommandRowView: View {
     }
 
     private var rowFill: AnyShapeStyle {
-        if isSelected {
+        if isSelected, let caution = item.caution {
+            // Selected, the wash goes solid: the same field colour the
+            // window has on the tmux status line.
+            AnyShapeStyle(theme.color(for: caution))
+        } else if isSelected {
             AnyShapeStyle(theme.accent ?? .accentColor)
         } else if let caution = item.caution {
             AnyShapeStyle(theme.color(for: caution).opacity(Design.cautionWashOpacity))

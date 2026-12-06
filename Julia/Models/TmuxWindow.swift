@@ -255,11 +255,13 @@ struct TmuxWindow: Identifiable, Hashable, Sendable {
         }
     }
 
-    /// What the user should know before replying: the cache deadline
-    /// first, since it is the one with a clock on it.
+    /// What the user should know before replying, most pressing first:
+    /// a deadline, then a cost, then a fact.
     var agentCaution: AgentCaution? {
         if agentCache?.isClose() == true {
             .goingCold
+        } else if agentCache?.isCostlyCold() == true {
+            .cold
         } else if isAgentCompacted {
             .compacted
         } else {

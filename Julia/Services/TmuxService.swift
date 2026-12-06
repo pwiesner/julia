@@ -518,6 +518,7 @@ actor TmuxService {
                 ("@julia_name", entry.name),
                 ("@julia_next", entry.isNext ? "1" : ""),
                 ("@julia_cache", entry.isCacheClose ? "1" : ""),
+                ("@julia_cold", entry.isCold ? "1" : ""),
                 ("@julia_compacted", entry.isCompacted ? "1" : "")
             ]
             for (option, value) in options {

@@ -19,12 +19,14 @@ enum StatusLineService {
     ///   - marks: state mark by window id, for windows that have one.
     ///   - next: the window the jump hotkey would go to, if any.
     ///   - cacheClose: windows whose prompt cache is about to go cold.
+    ///   - cold: windows whose cache expired on a costly conversation.
     ///   - compacted: windows whose agent was compacted while unattended.
     static func entries(
         windows: [TmuxWindow],
         marks: [String: String],
         next: TmuxWindow?,
         cacheClose: Set<String>,
+        cold: Set<String>,
         compacted: Set<String>
     ) -> [StatusLineEntry] {
         windows.map { window in
@@ -34,6 +36,7 @@ enum StatusLineService {
                 name: sanitized(window.displayTitle),
                 isNext: window.id == next?.id,
                 isCacheClose: cacheClose.contains(window.id),
+                isCold: cold.contains(window.id),
                 isCompacted: compacted.contains(window.id)
             )
         }

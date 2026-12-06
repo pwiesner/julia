@@ -11,6 +11,9 @@ struct StatusLineEntry: Sendable {
     let isNext: Bool
     /// True while the agent's prompt cache is warm but about to expire.
     let isCacheClose: Bool
+    /// True when the cache has expired on a conversation big enough
+    /// that the next reply is expensive.
+    let isCold: Bool
     /// True when Claude Code compacted the agent's conversation by
     /// itself and the user hasn't prompted it since.
     let isCompacted: Bool

@@ -429,8 +429,15 @@ final class PaletteViewModel {
             case nil: relative
             }
         }()
-        let context = window.agentContextTokens.map {
-            "\($0.formatted(.number.notation(.compactName))) ctx"
+        // A cold cache says what replying will re-cache, at any size:
+        // that number is the cost, and it replaces the context size it
+        // all but repeats.
+        let context: String? = if let cache = window.agentCache, cache.isCold(), let tokens = cache.recacheTokens {
+            "cold \(tokens.formatted(.number.notation(.compactName)))"
+        } else {
+            window.agentContextTokens.map {
+                "\($0.formatted(.number.notation(.compactName))) ctx"
+            }
         }
         // Detail ladder, most informative first: the agent's real ask,
         // Claude's own live summary of the work (italic, its words), the
