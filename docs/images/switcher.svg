@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 176" width="1100" height="176" role="img" aria-label="The switcher: seven windows drawn as status line arrows, most recently used first, the second one selected">
+<rect width="1100" height="176" rx="10" fill="#1d2129"/>
+<rect x="72.4" y="36" width="955.3" height="104" rx="14" fill="#2e3440" stroke="#e5e9f0" stroke-opacity="0.3"/>
+<polygon points="88.4,52.0 194.0,52.0 208.0,72 194.0,92.0 88.4,92.0 102.4,72" fill="#3b4252"/>
+<text x="114.4" y="77" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="14" xml:space="preserve"><tspan fill="#e5e9f0" fill-opacity="0.7">7 </tspan><tspan fill="#e5e9f0">julia/</tspan></text>
+<polygon points="197.0,48.0 378.6,48.0 392.6,72 378.6,96.0 197.0,96.0 211.0,72" fill="#88c0d0"/>
+<text x="223.0" y="77" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="14" font-weight="700" xml:space="preserve"><tspan fill="#2e3440" fill-opacity="1">2 </tspan><tspan fill="#2e3440" font-weight="700">? </tspan><tspan fill="#2e3440">checkout form</tspan></text>
+<polygon points="381.6,52.0 504.1,52.0 518.1,72 504.1,92.0 381.6,92.0 395.6,72" fill="#d08770"/>
+<text x="407.6" y="77" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="14" xml:space="preserve"><tspan fill="#2e3440" fill-opacity="0.7">3 </tspan><tspan fill="#2e3440">billing/</tspan></text>
+<polygon points="507.1,52.0 621.2,52.0 635.2,72 621.2,92.0 507.1,92.0 521.1,72" fill="#3b4252"/>
+<text x="533.1" y="77" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="14" xml:space="preserve"><tspan fill="#e5e9f0" fill-opacity="0.7">4 </tspan><tspan fill="#a3be8c" font-weight="700">✓ </tspan><tspan fill="#e5e9f0">docs/</tspan></text>
+<polygon points="624.2,52.0 729.8,52.0 743.8,72 729.8,92.0 624.2,92.0 638.2,72" fill="#3b4252"/>
+<text x="650.2" y="77" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="14" xml:space="preserve"><tspan fill="#e5e9f0" fill-opacity="0.7">1 </tspan><tspan fill="#ebcb8b" font-weight="700">✻ </tspan><tspan fill="#e5e9f0">api/</tspan></text>
+<polygon points="732.8,52.0 889.1,52.0 903.1,72 889.1,92.0 732.8,92.0 746.8,72" fill="#7b88a1"/>
+<text x="758.8" y="77" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="14" xml:space="preserve"><tspan fill="#2e3440" fill-opacity="0.7">6 </tspan><tspan fill="#2e3440">weekly notes</tspan></text>
+<polygon points="892.1,52.0 997.7,52.0 1011.7,72 997.7,92.0 892.1,92.0 906.1,72" fill="#b48ead"/>
+<text x="918.1" y="77" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="14" xml:space="preserve"><tspan fill="#2e3440" fill-opacity="0.7">5 </tspan><tspan fill="#2e3440">infra/</tspan></text>
+<text x="90.4" y="124" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" xml:space="preserve"><tspan fill="#9aa5b8">shop · ⎇ checkout</tspan><tspan fill="#88c0d0">     your turn</tspan><tspan fill="#9aa5b8" font-style="italic">     use the v2 schema, or keep v1?</tspan></text>
+<text x="550.0" y="164" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#9aa5b8">most recently used first: the window you are in, then the one you left, then the one before that</text>
+</svg>

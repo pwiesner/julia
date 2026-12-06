@@ -5,6 +5,9 @@
 
 - [Overview](#overview)
 - [Install](#install)
+- [Navigation](#navigation)
+  - [The Jump Key](#the-jump-key)
+  - [The Switcher](#the-switcher)
 - [The Palette](#the-palette)
   - [Windows](#windows)
   - [Sessions and Commands](#sessions-and-commands)
@@ -38,16 +41,41 @@ Releases are signed and notarized, so macOS opens them without complaint.
 
 Julia needs macOS 14 and tmux. Everything else under [Prerequisites](#prerequisites) is optional, and Settings ▸ Health says what is missing and what you lose without it.
 
+## Navigation
+
+I couldn't decide on the best way to get from one window to another, so I built three.
+
+| Hotkey | What | Use it to |
+|---|---|---|
+| ⌥⌘J | [The jump key](#the-jump-key) | Go to the agent that needs you, or back to where you were |
+| ⌥⇥ | [The switcher](#the-switcher) | Step through the windows you used last |
+| ⇧⌘C | [The palette](#the-palette) | Find anything else by typing |
+
+All three can be changed in Settings ▸ Keyboard Shortcuts.
+
+### The Jump Key
+
+⌥⌘J takes you to the agent that has waited on you longest, without opening anything. Press it again for the next one. When no agent is waiting, it goes back to the window you were in before. The right end of the [status line](#the-status-line) names where the key goes before you press it.
+
+### The Switcher
+
+![The switcher: seven windows drawn as status line arrows, most recently used first, the second one selected](docs/images/switcher.svg)
+
+Hold ⌥ and tap ⇥. It works the way ⌘⇥ does for apps.
+
+- **Tap ⇥ again**: Moves to the next window. ⇧⇥ moves back.
+- **Let go of ⌥**: Lands on the selected window.
+- **esc**: Cancels, while ⌥ is still held.
+
+A quick ⌥⇥ never draws the strip. It takes you to the window you just left, and doing it again brings you back.
+
+The order is when you were last in each window, most recent first, and nothing else. An agent that needs you keeps its place and shows its mark. The strip stops at seven windows.
+
+A window carries the same number, mark, name and field color in the strip as it does on the status line. The line under the strip says where the selected window lives and what its agent is asking or doing.
+
 ## The Palette
 
 Press ⇧⌘C from anywhere to open the palette, type to narrow it down, and press Return to go.
-
-Julia has two global hotkeys, and both can be changed in Settings ▸ Keyboard Shortcuts:
-
-| Hotkey | What it does |
-|---|---|
-| ⇧⌘C | Open or close the palette |
-| ⌥⌘J | Jump straight to the agent that has waited on you longest, without opening the palette. Press it again for the next one |
 
 ### Windows
 
@@ -65,7 +93,7 @@ A window is found by its name, folder, branch or running command, so typing a ti
 
 ### Sessions and Commands
 
-Sessions come under the windows, and commands under those. A command is a single line in blue with what to type for it on the right, so it never reads as one more place to go.
+Sessions come under the windows, and commands under those. Each command shows what to type for it on the right.
 
 | Type | What it does |
 |---|---|
@@ -99,11 +127,11 @@ Julia sets these tmux user options and keeps them current. That is all it does. 
 |---|---|
 | `@julia_name` | The name the palette shows for the window |
 | `@julia_mark` | `✻` working, `?` asked you something, `!` needs permission, `✓` finished and unread. Empty for everything else |
-| `@julia_next` | `1` on the window the jump hotkey would go to |
+| `@julia_next` | `1` on the window the jump hotkey would go to: the next waiting agent, or the window you were in before |
 | `@julia_cache` | `1` while the prompt cache is within 10 minutes of going cold |
 | `@julia_cold` | `1` when the cache is cold and a reply would re-cache 50,000 tokens or more |
 | `@julia_compacted` | `1` when Claude Code compacted the conversation by itself since your last prompt |
-| `@julia_go` | The question the next agent asked. Names the window too when it is in another session |
+| `@julia_go` | The question the next agent asked. Names the window too when it is in another session. With no agent waiting, `back to 7 stagehand/` |
 
 All of them are set on each window, except `@julia_go`, which is set once for the whole tmux server.
 
@@ -140,7 +168,7 @@ Claude Code keeps a conversation cached for an hour (or five minutes) after the 
 |---|---|---|
 | Going cold | Nothing extra, if you reply in the next 10 minutes | <img src="docs/images/field-purple.svg" alt="Purple" height="26"> |
 | Cold | A full re-cache. Only flagged at 50,000 tokens or more | <img src="docs/images/field-orange.svg" alt="Orange" height="26"> |
-| Compacted | Little. Claude is now working from a summary, and there is nothing to be done about it | <img src="docs/images/field-slate.svg" alt="Slate" height="26"> |
+| Compacted | Little. Claude is now working from a summary | <img src="docs/images/field-slate.svg" alt="Slate" height="26"> |
 
 Only Claude Code's status line is told when a cache expires, so the status line script has to pass it on. Julia reads one small file per session from `~/.local/state/julia/prompt-cache/`. Add this to your status line script:
 
@@ -157,11 +185,11 @@ Compaction needs beeper as well, since that is how Julia finds a session's trans
 
 ### Where You Have Been
 
-The order of the window list learns from your jumps. Julia sees the ones made through the palette. To learn from plain tmux switches as well, it needs two tmux hooks that log each switch to `~/.local/state/julia/visits.log`. Settings ▸ Health has a button to install them. Julia never installs them by itself, because tmux users are prickly about that sort of thing (I am one).
+The palette's order, the switcher's order and the jump key's way back all come from where you have been. Julia sees the jumps made through its own keys. To learn from plain tmux switches as well, it needs two tmux hooks that log each switch to `~/.local/state/julia/visits.log`. Settings ▸ Health has a button to install them. Julia never installs them by itself, because tmux users are prickly about that sort of thing (I am one).
 
 ## Notifications
 
-The menu bar icon counts the agents waiting that you haven't looked at yet, and its menu lists them. ⌥⌘J jumps to the one that has waited longest, and pressing it again goes to the next.
+The menu bar icon counts the agents waiting that you haven't looked at yet, and its menu lists them. ⌥⌘J jumps to the one that has waited longest, and pressing it again goes to the next. Once none are left it takes you back to where you were.
 
 - **Notify when agents wait**: Off, Permission requests (the default) or All waits. The banner carries the agent's actual question, and clicking it jumps there.
 - **Nudge**: An agent asking in the window you are already in doesn't banner straight away. If the question is still unanswered after a minute it does. 30 seconds, 2 minutes, 5 minutes and Never are the other choices.
@@ -171,7 +199,7 @@ Being in a window only counts as seeing it while the terminal is the front app. 
 
 ## Appearance
 
-Settings ▸ Appearance picks Light, Dark or System for the palette and Settings together. It starts on Dark, since the palette floats over terminals and terminals live in the dark.
+Settings ▸ Appearance picks Light, Dark or System for the palette and Settings together. Dark is the default.
 
 It also picks a theme. System keeps the Mac's own colors. Nord puts the palette on Polar Night, and its state colors match the status line above.
 
@@ -214,7 +242,10 @@ Settings ▸ Health checks the runtime ones and says what each is doing for you.
 | Chord | Where | Action |
 |---|---|---|
 | ⇧⌘C | Anywhere | Toggle the palette |
-| ⌥⌘J | Anywhere | Jump to the longest-waiting agent. Press again for the next |
+| ⌥⌘J | Anywhere | Jump to the longest-waiting agent. Press again for the next. Back to the previous window when none is waiting |
+| ⌥⇥ | Anywhere | Hold ⌥ and tap ⇥ to step through recent windows. Let go to land |
+| ⇧⌥⇥ | Anywhere | Step backwards while switching |
+| ⌥esc | Anywhere | Cancel a switch |
 | ↑ ↓ ↩ | Palette | Select and switch |
 | ⇧↩ | Palette | Create a session named after what you typed |
 | ⌘1–9 | Palette | Go to row 1 to 9 |
