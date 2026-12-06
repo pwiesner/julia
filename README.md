@@ -140,9 +140,9 @@ Claude Code keeps a conversation cached for an hour (or five minutes) after the 
 
 | State | What a reply costs | Field |
 |---|---|---|
-| Going cold | Nothing extra, if you reply in the next 10 minutes | Purple |
-| Cold | A full re-cache. Only flagged at 50,000 tokens or more | Orange |
-| Compacted | Little. Claude is now working from a summary, and there is nothing to be done about it | Slate |
+| Going&nbsp;cold | Nothing extra, if you reply in the next 10 minutes | <img src="docs/images/field-purple.svg" alt="Purple" height="26"> |
+| Cold | A full re-cache. Only flagged at 50,000 tokens or more | <img src="docs/images/field-orange.svg" alt="Orange" height="26"> |
+| Compacted | Little. Claude is now working from a summary, and there is nothing to be done about it | <img src="docs/images/field-slate.svg" alt="Slate" height="26"> |
 
 Only Claude Code's status line is told when a cache expires, so the status line script has to pass it on. Julia reads one small file per session from `~/.local/state/julia/prompt-cache/`. Add this to your status line script:
 
