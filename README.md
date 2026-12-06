@@ -53,13 +53,15 @@ Julia has two global hotkeys, and both can be changed in Settings ▸ Keyboard S
 
 Windows come first, most recently used at the top. The window you were in before this one is already selected, so ⇧⌘C then Return works like alt-tab. ⌘1 to ⌘9 jump straight to a row.
 
-![One palette row with its five parts numbered](docs/images/palette-row.svg)
+![One palette row with its five parts numbered and named](docs/images/palette-row.svg)
 
-1. **Icon**: What the agent in the window is doing. The colors are the same ones the status line uses.
-2. **Name**: `0:2` is session `0`, window 2. After that comes the window's name. If you never named it, Julia uses its project folder with a slash on the end (`docs/`), not `zsh` or `claude`.
-3. **Context**: The project folder and the branch.
-4. **Detail**: One line, whichever matters most right now. The agent's question if it asked one, then Claude's own summary of the task, then your last prompt, then the running command.
-5. **Numbers**: How long ago, and how much context the agent is holding.
+| | Part | What it shows |
+|---|---|---|
+| 1 | Agent&nbsp;state | What the agent in the window is doing. The marks and colors are the same ones the status line uses |
+| 2 | Window | `0:2` is session `0`, window 2. After that comes the window's name. If you never named it, Julia uses its project folder with a slash on the end (`docs/`) |
+| 3 | Project&nbsp;and&nbsp;branch | The folder the window is in, and its git branch |
+| 4 | What&nbsp;it&nbsp;is&nbsp;asking,&nbsp;or&nbsp;doing | One line, whichever matters most right now. The agent's question if it asked one, then Claude's own summary of the task, then your last prompt, then the running command |
+| 5 | Last&nbsp;activity&nbsp;and&nbsp;context&nbsp;size | How long ago the agent asked or finished, and how much context it is holding. A cold agent shows what a reply would re-cache |
 
 A window is found by its name, folder, branch or running command, so typing a ticket number finds its window. The selected window's pane is shown live on the right, so you can watch an agent think before you commit to the jump. ⌘P opens the selected branch's pull request.
 
@@ -95,15 +97,17 @@ The palette only helps when you open it. The status line is always there, so Jul
 
 Julia sets these tmux user options and keeps them current. That is all it does. Nothing changes on screen until your own status formats mention them, so how any of it looks stays with your tmux theme.
 
-| Option | On | Value |
-|---|---|---|
-| `@julia_name` | each window | The name the palette shows for it |
-| `@julia_mark` | each window | `✻` working, `?` asked you something, `!` needs permission, `✓` finished and unread. Empty for everything else |
-| `@julia_next` | each window | `1` on the window the jump hotkey would go to |
-| `@julia_cache` | each window | `1` while the prompt cache is within 10 minutes of going cold |
-| `@julia_cold` | each window | `1` when the cache is cold and a reply would re-cache 50,000 tokens or more |
-| `@julia_compacted` | each window | `1` when Claude Code compacted the conversation by itself since your last prompt |
-| `@julia_go` | the server | The question the next agent asked. Names the window too when it is in another session |
+| Option | Value |
+|---|---|
+| `@julia_name` | The name the palette shows for the window |
+| `@julia_mark` | `✻` working, `?` asked you something, `!` needs permission, `✓` finished and unread. Empty for everything else |
+| `@julia_next` | `1` on the window the jump hotkey would go to |
+| `@julia_cache` | `1` while the prompt cache is within 10 minutes of going cold |
+| `@julia_cold` | `1` when the cache is cold and a reply would re-cache 50,000 tokens or more |
+| `@julia_compacted` | `1` when Claude Code compacted the conversation by itself since your last prompt |
+| `@julia_go` | The question the next agent asked. Names the window too when it is in another session |
+
+All of them are set on each window, except `@julia_go`, which is set once for the whole tmux server.
 
 ### Showing It
 

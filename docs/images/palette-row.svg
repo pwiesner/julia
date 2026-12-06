@@ -1,28 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" width="900" height="190" role="img" aria-label="One palette row with its five parts numbered: icon, name, context, detail and numbers">
-<rect x="0.5" y="0.5" width="899" height="189" rx="12" fill="#2e3440" stroke="#434c5e"/>
-<rect x="20" y="66" width="860" height="58" rx="8" fill="#3b4252" fill-opacity="0.55"/>
-<text x="46" y="91" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="17" font-weight="700" fill="#88c0d0" text-anchor="middle">?</text>
-<text x="72" y="91" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#e5e9f0">0:2 checkout form<tspan dx="12" font-size="15" fill="#9aa5b8">web · ⎇ checkout-v2</tspan></text>
-<text x="72" y="112" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#88c0d0">Use the v2 schema, or keep v1?</text>
-<text x="864" y="91" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#9aa5b8" text-anchor="end">asked 2m ago · 212K ctx</text>
-<line x1="46" y1="30" x2="46" y2="74" stroke="#ebcb8b" stroke-width="1.5"/>
-<circle cx="46" cy="74" r="2.5" fill="#ebcb8b"/>
-<circle cx="46" cy="30" r="12" fill="#ebcb8b"/>
-<text x="46" y="35" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#2e3440" text-anchor="middle">1</text>
-<line x1="140" y1="30" x2="140" y2="74" stroke="#ebcb8b" stroke-width="1.5"/>
-<circle cx="140" cy="74" r="2.5" fill="#ebcb8b"/>
-<circle cx="140" cy="30" r="12" fill="#ebcb8b"/>
-<text x="140" y="35" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#2e3440" text-anchor="middle">2</text>
-<line x1="300" y1="30" x2="300" y2="76" stroke="#ebcb8b" stroke-width="1.5"/>
-<circle cx="300" cy="76" r="2.5" fill="#ebcb8b"/>
-<circle cx="300" cy="30" r="12" fill="#ebcb8b"/>
-<text x="300" y="35" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#2e3440" text-anchor="middle">3</text>
-<line x1="170" y1="160" x2="170" y2="118" stroke="#ebcb8b" stroke-width="1.5"/>
-<circle cx="170" cy="118" r="2.5" fill="#ebcb8b"/>
-<circle cx="170" cy="160" r="12" fill="#ebcb8b"/>
-<text x="170" y="165" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#2e3440" text-anchor="middle">4</text>
-<line x1="790" y1="30" x2="790" y2="76" stroke="#ebcb8b" stroke-width="1.5"/>
-<circle cx="790" cy="76" r="2.5" fill="#ebcb8b"/>
-<circle cx="790" cy="30" r="12" fill="#ebcb8b"/>
-<text x="790" y="35" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#2e3440" text-anchor="middle">5</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 318" width="1100" height="318" role="img" aria-label="One palette row with its five parts numbered and named, and a legend of agent states and row colors">
+<rect width="1100" height="318" rx="10" fill="#1d2129"/>
+<rect x="20" y="62" width="1060" height="58" rx="8" fill="#2e3440" stroke="#434c5e"/>
+<text x="48" y="87" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="17" font-weight="700" fill="#88c0d0" text-anchor="middle">?</text>
+<text x="76" y="87" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#e5e9f0">0:2 checkout form<tspan dx="12" font-size="15" fill="#9aa5b8">web · ⎇ checkout-v2</tspan></text>
+<text x="76" y="108" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#88c0d0">Use the v2 schema, or keep v1?</text>
+<text x="1062" y="87" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#9aa5b8" text-anchor="end">asked 2m ago · 212K ctx</text>
+<line x1="48" y1="28" x2="48" y2="69" stroke="#ebcb8b" stroke-width="1.5"/>
+<circle cx="48" cy="69" r="2.5" fill="#ebcb8b"/>
+<circle cx="48" cy="28" r="11" fill="#ebcb8b"/>
+<text x="48" y="32.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2e3440" text-anchor="middle">1</text>
+<text x="66" y="32.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e5e9f0">Agent state</text>
+<line x1="170" y1="28" x2="170" y2="70" stroke="#ebcb8b" stroke-width="1.5"/>
+<circle cx="170" cy="70" r="2.5" fill="#ebcb8b"/>
+<circle cx="170" cy="28" r="11" fill="#ebcb8b"/>
+<text x="170" y="32.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2e3440" text-anchor="middle">2</text>
+<text x="188" y="32.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e5e9f0">Window</text>
+<line x1="330" y1="28" x2="330" y2="72" stroke="#ebcb8b" stroke-width="1.5"/>
+<circle cx="330" cy="72" r="2.5" fill="#ebcb8b"/>
+<circle cx="330" cy="28" r="11" fill="#ebcb8b"/>
+<text x="330" y="32.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2e3440" text-anchor="middle">3</text>
+<text x="348" y="32.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e5e9f0">Project and branch</text>
+<line x1="1000" y1="28" x2="1000" y2="72" stroke="#ebcb8b" stroke-width="1.5"/>
+<circle cx="1000" cy="72" r="2.5" fill="#ebcb8b"/>
+<circle cx="1000" cy="28" r="11" fill="#ebcb8b"/>
+<text x="1000" y="32.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2e3440" text-anchor="middle">5</text>
+<text x="982" y="32.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e5e9f0" text-anchor="end">Last activity and context size</text>
+<line x1="130" y1="152" x2="130" y2="114" stroke="#ebcb8b" stroke-width="1.5"/>
+<circle cx="130" cy="114" r="2.5" fill="#ebcb8b"/>
+<circle cx="130" cy="152" r="11" fill="#ebcb8b"/>
+<text x="130" y="156.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2e3440" text-anchor="middle">4</text>
+<text x="148" y="156.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e5e9f0">What it is asking, or doing</text>
+<text x="20" y="206" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e5e9f0">Agent state</text>
+<text x="22" y="230" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="14" font-weight="700" fill="#88c0d0">?</text>
+<text x="42" y="230" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9aa5b8">asked you something</text>
+<text x="22" y="252" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="14" font-weight="700" fill="#ebcb8b">✻</text>
+<text x="42" y="252" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9aa5b8">working</text>
+<text x="22" y="274" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="14" font-weight="700" fill="#bf616a">!</text>
+<text x="42" y="274" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9aa5b8">needs permission</text>
+<text x="22" y="296" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="14" font-weight="700" fill="#a3be8c">✓</text>
+<text x="42" y="296" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9aa5b8">finished, unread</text>
+<text x="300" y="206" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e5e9f0">Row color</text>
+<rect x="300" y="219" width="13" height="13" rx="3" fill="#5e81ac"/>
+<text x="322" y="230" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9aa5b8">selected</text>
+<rect x="300" y="241" width="13" height="13" rx="3" fill="#b48ead"/>
+<text x="322" y="252" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9aa5b8">prompt cache goes cold within 10 minutes</text>
+<rect x="300" y="263" width="13" height="13" rx="3" fill="#d08770"/>
+<text x="322" y="274" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9aa5b8">cache is cold, and a reply re-caches a big conversation</text>
+<rect x="300" y="285" width="13" height="13" rx="3" fill="#7b88a1"/>
+<text x="322" y="296" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9aa5b8">Claude compacted the conversation while you were away</text>
 </svg>
