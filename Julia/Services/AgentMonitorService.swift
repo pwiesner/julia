@@ -32,6 +32,9 @@ final class AgentMonitorService {
     private let seenLedger = SeenLedgerService()
     /// The ask each window was last notified about, to notify once per ask.
     private var notifiedAskAt: [String: Date] = [:]
+    /// The cache expiry each window was last warned about, to warn once
+    /// per expiry.
+    private var notifiedCacheExpiry: [String: Date] = [:]
     /// True while the palette is on screen. Banners hold while it's up —
     /// the palette already narrates state flips in front of the user, so
     /// a banner on top is pure interruption. An ask still waiting when
@@ -221,6 +224,7 @@ final class AgentMonitorService {
             }
 
         postNotifications()
+        postCacheWarnings(windows: windows, statuses: statuses)
 
         for window in waitingWindows where window.isUnreadReply {
             marks[window.id] = StatusLineService.unreadMark
@@ -232,7 +236,8 @@ final class AgentMonitorService {
             StatusLineService.entries(
                 windows: windows,
                 marks: marks,
-                next: next
+                next: next,
+                cacheClose: Set(statuses.filter { $0.value.cache?.isClose() == true }.keys)
             ),
             go: StatusLineService.goText(
                 for: next,
@@ -293,6 +298,40 @@ final class AgentMonitorService {
                 notifiedAskAt[id] = nil
             }
         }
+    }
+
+    /// One warning per cache expiry, once it is five minutes away: the
+    /// last moment a reply is still cheap. A cache that was refreshed
+    /// (the user came back, or the agent ran again) takes its warning
+    /// down with it.
+    private func postCacheWarnings(windows: [TmuxWindow], statuses: [String: TmuxService.AgentStatus]) {
+        guard let notifications else { return }
+        let enabled = NotificationMode.saved != .off && !isPaletteVisible
+
+        for window in windows {
+            let cache = statuses[window.id]?.cache
+            if let warned = notifiedCacheExpiry[window.id], warned != cache?.expiresAt {
+                notifications.withdraw(windowIds: [NotificationService.cacheIdentifier(windowId: window.id)])
+                notifiedCacheExpiry[window.id] = nil
+            }
+            guard enabled, let cache, let left = cache.timeLeft(),
+                  left <= PromptCacheState.warningWindow,
+                  notifiedCacheExpiry[window.id] == nil else { continue }
+            notifiedCacheExpiry[window.id] = cache.expiresAt
+
+            let time = cache.expiresAt.formatted(date: .omitted, time: .shortened)
+            let minutes = max(1, Int((left / 60).rounded()))
+            let cost = cache.recacheTokens.map { " A later reply re-caches \($0 / 1000)k tokens." } ?? ""
+            notifications.notify(
+                windowId: NotificationService.cacheIdentifier(windowId: window.id),
+                title: window.displayTitle,
+                body: "Prompt cache goes cold at \(time), in \(minutes == 1 ? "1 minute" : "\(minutes) minutes").\(cost)",
+                sessionName: window.sessionName,
+                windowIndex: window.index
+            )
+        }
+        let live = Set(windows.map(\.id))
+        notifiedCacheExpiry = notifiedCacheExpiry.filter { live.contains($0.key) }
     }
 
     /// Switches to a specific window, e.g. from a clicked notification or

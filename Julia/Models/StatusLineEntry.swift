@@ -9,4 +9,6 @@ struct StatusLineEntry: Sendable {
     let name: String
     /// True for the one window julia expects the user to go to next.
     let isNext: Bool
+    /// True while the agent's prompt cache is warm but about to expire.
+    let isCacheClose: Bool
 }

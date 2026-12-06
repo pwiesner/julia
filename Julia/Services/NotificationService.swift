@@ -14,6 +14,12 @@ final class NotificationService: NSObject, UNUserNotificationCenterDelegate {
         center.requestAuthorization(options: [.alert]) { _, _ in }
     }
 
+    /// Identifier for a window's cache warning, separate from its ask
+    /// banner so neither replaces or withdraws the other.
+    static func cacheIdentifier(windowId: String) -> String {
+        windowId + ".cache"
+    }
+
     func notify(windowId: String, title: String, body: String, sessionName: String, windowIndex: Int) {
         let content = UNMutableNotificationContent()
         content.title = title

@@ -215,6 +215,9 @@ actor TmuxService {
         var task: String?
         /// Tokens occupying the agent's context, from the same transcript.
         var contextTokens: Int?
+        /// When the session's prompt cache goes cold, if its status line
+        /// reports it.
+        var cache: PromptCacheState?
     }
 
     /// Classifies agent state for every candidate window. Sessions that
@@ -242,7 +245,9 @@ actor TmuxService {
                 windows.map { ($0.id, $0.currentPath) },
                 uniquingKeysWith: { first, _ in first }
             )
-            let claims = BeeperStore.sessions()
+            let sessions = BeeperStore.sessions()
+            PromptCacheService.prune(keeping: Set(sessions.map(\.sessionId)))
+            let claims = sessions
                 .compactMap { session -> (windowId: String, session: AgentSession)? in
                     guard let pane = session.tmuxPane, let windowId = paneMap[pane] else { return nil }
                     guard Self.directoriesAgree(session.cwd, panePaths[windowId] ?? nil) else { return nil }
@@ -267,7 +272,8 @@ actor TmuxService {
                     since: session.since,
                     paneId: session.tmuxPane,
                     task: summary?.task,
-                    contextTokens: summary?.contextTokens
+                    contextTokens: summary?.contextTokens,
+                    cache: PromptCacheService.state(sessionId: session.sessionId)
                 )
             }
         }
@@ -506,7 +512,8 @@ actor TmuxService {
             let options = [
                 ("@julia_mark", entry.mark),
                 ("@julia_name", entry.name),
-                ("@julia_next", entry.isNext ? "1" : "")
+                ("@julia_next", entry.isNext ? "1" : ""),
+                ("@julia_cache", entry.isCacheClose ? "1" : "")
             ]
             for (option, value) in options {
                 arguments += [";", "set-option", "-w", "-t", entry.windowId, option, value]

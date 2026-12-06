@@ -18,17 +18,20 @@ enum StatusLineService {
     /// - Parameters:
     ///   - marks: state mark by window id, for windows that have one.
     ///   - next: the window the jump hotkey would go to, if any.
+    ///   - cacheClose: windows whose prompt cache is about to go cold.
     static func entries(
         windows: [TmuxWindow],
         marks: [String: String],
-        next: TmuxWindow?
+        next: TmuxWindow?,
+        cacheClose: Set<String>
     ) -> [StatusLineEntry] {
         windows.map { window in
             StatusLineEntry(
                 windowId: window.id,
                 mark: marks[window.id] ?? "",
                 name: sanitized(window.displayTitle),
-                isNext: window.id == next?.id
+                isNext: window.id == next?.id,
+                isCacheClose: cacheClose.contains(window.id)
             )
         }
     }
