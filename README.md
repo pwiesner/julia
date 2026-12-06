@@ -51,7 +51,7 @@ Julia has two global hotkeys, and both can be changed in Settings ▸ Keyboard S
 
 ### Windows
 
-Windows come first, most recently used at the top. The window you were in before this one is already selected, so ⇧⌘C then Return works like alt-tab. ⌘1 to ⌘9 jump straight to a row.
+The list starts with your tmux windows, the one you used most recently at the top. Sessions and commands come after them. The window you were in before this one is already selected, so ⇧⌘C then Return works like alt-tab. ⌘1 to ⌘9 jump straight to a row.
 
 ![One palette row with its five parts numbered and named](docs/images/palette-row.svg)
 
