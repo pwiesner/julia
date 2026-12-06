@@ -6,9 +6,8 @@ import Foundation
 /// both.
 enum Theme: String, CaseIterable, Identifiable, Sendable {
     case system
-    /// Arctic Ice Studio's Nord, with the same roles and values as gaff
-    /// and stagehand, and the same state colours as julia's tmux status
-    /// line.
+    /// Arctic Ice Studio's Nord, with the same state colours as julia's
+    /// tmux status line.
     case nord
 
     static let defaultsKey = "theme"

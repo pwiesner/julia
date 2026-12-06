@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// One palette row, in the shape of gaff's and stagehand's Go to rows:
-/// a state icon, the title with its context beside it, one detail line,
-/// and quiet numbers on the right. A going-cold or compacted agent
+/// One palette row: a state icon, the title with its context beside
+/// it, one detail line, and quiet numbers on the right. A going-cold,
+/// cold or compacted agent
 /// washes the whole row in that state's colour, the same field colour
 /// its window has on the tmux status line.
 struct CommandRowView: View {

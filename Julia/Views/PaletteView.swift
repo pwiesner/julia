@@ -226,7 +226,7 @@ struct PaletteView: View {
                 .buttonStyle(.plain)
             }
 
-            // How many rows the list holds, as gaff and stagehand show.
+            // How many rows the list holds.
             Text(viewModel.filteredItems.count, format: .number)
                 .font(Design.rowDetailFont)
                 .foregroundStyle(.secondary)

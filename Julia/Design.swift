@@ -23,7 +23,7 @@ enum Design {
     // MARK: Type scale
 
     // Text styles, not point sizes, so the palette follows the user's
-    // text size the way gaff's and stagehand's do.
+    // text size.
     static let searchFont = Font.title3
     static let rowTitleFont = Font.body
     static let rowSubtitleFont = Font.callout
