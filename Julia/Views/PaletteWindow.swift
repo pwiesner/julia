@@ -64,6 +64,7 @@ final class PaletteWindowController {
     }
 
     func hide() {
+        rememberPosition()
         panel?.orderOut(nil)
         removeClickOutsideMonitor()
         onHide?()
@@ -118,11 +119,43 @@ final class PaletteWindowController {
 
         let screenFrame = screen.visibleFrame
         let panelSize = panel.frame.size
+        let slackX = screenFrame.width - panelSize.width
+        let slackY = screenFrame.height - panelSize.height
 
-        let x = screenFrame.midX - (panelSize.width / 2)
-        let y = screenFrame.midY + (screenFrame.height / 4) - (panelSize.height / 2)
+        // Where the user last dragged it. Until they have, centered a
+        // quarter of the screen above the middle.
+        let saved = UserDefaults.standard.array(forKey: Self.positionKey) as? [Double]
+        if let saved, saved.count == 2 {
+            panel.setFrameOrigin(NSPoint(
+                x: screenFrame.minX + slackX * saved[0],
+                y: screenFrame.minY + slackY * saved[1]
+            ))
+        } else {
+            panel.setFrameOrigin(NSPoint(
+                x: screenFrame.midX - panelSize.width / 2,
+                y: screenFrame.midY + screenFrame.height / 4 - panelSize.height / 2
+            ))
+        }
+    }
 
-        panel.setFrameOrigin(NSPoint(x: x, y: y))
+    private static let positionKey = "palettePosition"
+
+    /// Saves where the palette sits so the next open puts it back there.
+    /// Stored as a fraction of the screen's spare room, not as points,
+    /// so the same spot carries over to a screen of another size.
+    private func rememberPosition() {
+        guard let panel, panel.isVisible, let screen = panel.screen else { return }
+        let screenFrame = screen.visibleFrame
+        let slackX = screenFrame.width - panel.frame.width
+        let slackY = screenFrame.height - panel.frame.height
+        guard slackX > 0, slackY > 0 else { return }
+
+        let fractionX = (panel.frame.minX - screenFrame.minX) / slackX
+        let fractionY = (panel.frame.minY - screenFrame.minY) / slackY
+        UserDefaults.standard.set(
+            [min(max(fractionX, 0), 1), min(max(fractionY, 0), 1)],
+            forKey: Self.positionKey
+        )
     }
 
     private func setupClickOutsideMonitor() {
