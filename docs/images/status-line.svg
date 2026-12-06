@@ -4,18 +4,18 @@
 <rect x="0" y="0" width="1100" height="30" rx="3" fill="#2e3440"/>
 <polygon points="14,0 101.8,0 112.8,15 101.8,30 14,30 25,15" fill="#4c566a"/>
 <text x="34" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" xml:space="preserve"><tspan fill="#e5e9f0" fill-opacity="0.75">1 </tspan><tspan fill="#ebcb8b" font-weight="700">✻ </tspan><tspan fill="#e5e9f0">api/</tspan></text>
-<polygon points="104.8,0 273.59999999999997,0 284.59999999999997,15 273.59999999999997,30 104.8,30 115.8,15" fill="#4c566a"/>
-<text x="124.8" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" xml:space="preserve"><tspan fill="#e5e9f0" fill-opacity="0.75">2 </tspan><tspan fill="#88c0d0" font-weight="700">? </tspan><tspan fill="#e5e9f0" text-decoration="underline">web · checkout</tspan></text>
-<polygon points="276.59999999999997,0 380.59999999999997,0 391.59999999999997,15 380.59999999999997,30 276.59999999999997,30 287.59999999999997,15" fill="#d08770"/>
-<text x="296.59999999999997" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" xml:space="preserve"><tspan fill="#2e3440" fill-opacity="0.75">3 </tspan><tspan fill="#2e3440">billing/</tspan></text>
-<polygon points="383.59999999999997,0 479.49999999999994,0 490.49999999999994,15 479.49999999999994,30 383.59999999999997,30 394.59999999999997,15" fill="#4c566a"/>
-<text x="403.59999999999997" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" xml:space="preserve"><tspan fill="#e5e9f0" fill-opacity="0.75">4 </tspan><tspan fill="#a3be8c" font-weight="700">✓ </tspan><tspan fill="#e5e9f0">docs/</tspan></text>
-<polygon points="482.49999999999994,0 570.3,0 581.3,15 570.3,30 482.49999999999994,30 493.49999999999994,15" fill="#b48ead"/>
-<text x="502.49999999999994" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" xml:space="preserve"><tspan fill="#2e3440" fill-opacity="0.75">5 </tspan><tspan fill="#2e3440">infra/</tspan></text>
-<polygon points="573.3,0 653.0,0 664.0,15 653.0,30 573.3,30 584.3,15" fill="#7b88a1"/>
-<text x="593.3" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" xml:space="preserve"><tspan fill="#2e3440" fill-opacity="0.75">6 </tspan><tspan fill="#2e3440">notes</tspan></text>
-<polygon points="656.0,0 760.0,0 771.0,15 760.0,30 656.0,30 667.0,15" fill="#88c0d0"/>
-<text x="676.0" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" font-weight="700" xml:space="preserve"><tspan fill="#2e3440" fill-opacity="0.75">7 </tspan><tspan fill="#2e3440">julia/</tspan><tspan fill="#2e3440"> *</tspan></text>
+<polygon points="104.8,0 265.5,0 276.5,15 265.5,30 104.8,30 115.8,15" fill="#4c566a"/>
+<text x="124.8" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" xml:space="preserve"><tspan fill="#e5e9f0" fill-opacity="0.75">2 </tspan><tspan fill="#88c0d0" font-weight="700">? </tspan><tspan fill="#e5e9f0" text-decoration="underline">checkout form</tspan></text>
+<polygon points="268.5,0 372.5,0 383.5,15 372.5,30 268.5,30 279.5,15" fill="#d08770"/>
+<text x="288.5" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" xml:space="preserve"><tspan fill="#2e3440" fill-opacity="0.75">3 </tspan><tspan fill="#2e3440">billing/</tspan></text>
+<polygon points="375.5,0 471.4,0 482.4,15 471.4,30 375.5,30 386.5,15" fill="#4c566a"/>
+<text x="395.5" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" xml:space="preserve"><tspan fill="#e5e9f0" fill-opacity="0.75">4 </tspan><tspan fill="#a3be8c" font-weight="700">✓ </tspan><tspan fill="#e5e9f0">docs/</tspan></text>
+<polygon points="474.4,0 562.1999999999999,0 573.1999999999999,15 562.1999999999999,30 474.4,30 485.4,15" fill="#b48ead"/>
+<text x="494.4" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" xml:space="preserve"><tspan fill="#2e3440" fill-opacity="0.75">5 </tspan><tspan fill="#2e3440">infra/</tspan></text>
+<polygon points="565.1999999999999,0 701.5999999999999,0 712.5999999999999,15 701.5999999999999,30 565.1999999999999,30 576.1999999999999,15" fill="#7b88a1"/>
+<text x="585.1999999999999" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" xml:space="preserve"><tspan fill="#2e3440" fill-opacity="0.75">6 </tspan><tspan fill="#2e3440">weekly notes</tspan></text>
+<polygon points="704.5999999999999,0 808.5999999999999,0 819.5999999999999,15 808.5999999999999,30 704.5999999999999,30 715.5999999999999,15" fill="#88c0d0"/>
+<text x="724.5999999999999" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" font-weight="700" xml:space="preserve"><tspan fill="#2e3440" fill-opacity="0.75">7 </tspan><tspan fill="#2e3440">julia/</tspan><tspan fill="#2e3440"> *</tspan></text>
 <rect x="829.0" y="0" width="267.0" height="30" fill="#81a1c1"/>
 <text x="841.0" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" fill="#2e3440">use the v2 schema, or keep v1?</text>
 </g>

@@ -26,26 +26,33 @@
 
 Julia is a command palette and a status line for tmux on macOS. I have a sprawl of tmux windows, most of them with a Claude Code agent in them, and I could never remember where anything was or which one was waiting on me. Julia knows what each window is for and what its agent is doing, and gets me to the one that needs me.
 
-It is a personal tool. It runs on this machine only, and it never sends anything to a model in the background. The one thing that calls Claude is the "Ask Claude" row when renaming a window, and only when you pick it.
-
 ![Julia's palette: windows, sessions and commands on the left, a live preview of the selected window on the right](docs/images/palette.svg)
 
 ## Install
 
-Grab `Julia.zip` from the [latest release](https://github.com/pwiesner/julia/releases), unzip, and drop `Julia.app` into `/Applications`. Releases are Developer ID-signed and notarized, so they launch without any Gatekeeper fuss. Requires macOS 14 and tmux. Everything else under [Prerequisites](#prerequisites) is optional, and Settings ▸ Health says what is missing and what you lose without it.
+1. Download `Julia.zip` from the [latest release](https://github.com/pwiesner/julia/releases).
+2. Unzip it and drag `Julia.app` into `/Applications`.
+3. Open it. Julia lives in the menu bar.
+
+Releases are signed and notarized, so macOS opens them without complaint.
+
+Julia needs macOS 14 and tmux. Everything else under [Prerequisites](#prerequisites) is optional, and Settings ▸ Health says what is missing and what you lose without it.
 
 ## The Palette
 
-Press ⇧⌘T from anywhere to open the palette, type to narrow it down, and press Return to go. Both global hotkeys can be changed in Settings.
+Press ⇧⌘C from anywhere to open the palette, type to narrow it down, and press Return to go. Both global hotkeys can be changed in Settings.
 
 ### Windows
 
-Windows come first, most recently used at the top. The window you were in before this one is already selected, so ⇧⌘T then Return works like alt-tab. ⌘1 to ⌘9 jump straight to a row.
+Windows come first, most recently used at the top. The window you were in before this one is already selected, so ⇧⌘C then Return works like alt-tab. ⌘1 to ⌘9 jump straight to a row.
 
-- **Name**: A window is named after its project directory, not `zsh` or `claude`. A folder name ends in a slash (`julia/`), so it reads apart from a name you chose yourself.
-- **Icon**: What the agent in the window is doing. The colors are the same ones the status line uses.
-- **Detail**: One line, whichever matters most right now. The agent's question if it asked one, then Claude's own summary of the task, then your last prompt, then the running command.
-- **Numbers**: On the right, how long ago and how much context the agent is holding.
+![One palette row with its five parts numbered](docs/images/palette-row.svg)
+
+1. **Icon**: What the agent in the window is doing. The colors are the same ones the status line uses.
+2. **Name**: `0:2` is session `0`, window 2. After that comes the window's name. If you never named it, Julia uses its project folder with a slash on the end (`docs/`), not `zsh` or `claude`.
+3. **Context**: The project folder and the branch.
+4. **Detail**: One line, whichever matters most right now. The agent's question if it asked one, then Claude's own summary of the task, then your last prompt, then the running command.
+5. **Numbers**: How long ago, and how much context the agent is holding.
 
 A window is found by its name, folder, branch or running command, so typing a ticket number finds its window. The selected window's pane is shown live on the right, so you can watch an agent think before you commit to the jump. ⌘P opens the selected branch's pull request.
 
@@ -157,7 +164,7 @@ Being in a window only counts as seeing it while the terminal is the front app. 
 
 Settings ▸ Appearance picks Light, Dark or System for the palette and Settings together. It starts on Dark, since the palette floats over terminals and terminals live in the dark.
 
-It also picks a theme. System keeps the Mac's own colors. Nord uses the same colors as [gaff](https://github.com/pwiesner/gaff), and its state colors match the status line above.
+It also picks a theme. System keeps the Mac's own colors. Nord puts the palette on Polar Night, and its state colors match the status line above.
 
 ## Prerequisites
 
@@ -197,7 +204,7 @@ Settings ▸ Health checks the runtime ones and says what each is doing for you.
 
 | Chord | Where | Action |
 |---|---|---|
-| ⇧⌘T | Anywhere | Toggle the palette |
+| ⇧⌘C | Anywhere | Toggle the palette |
 | ⌥⌘J | Anywhere | Jump to the longest-waiting agent. Press again for the next |
 | ↑ ↓ ↩ | Palette | Select and switch |
 | ⇧↩ | Palette | Create a session named after what you typed |
