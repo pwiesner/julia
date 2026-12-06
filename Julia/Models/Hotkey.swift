@@ -10,10 +10,11 @@ struct Hotkey: Codable, Equatable {
     let carbonModifiers: UInt32
     let key: String
 
+    /// Not ⇧⌘T: most apps use that to reopen a closed tab or window.
     static let `default` = Hotkey(
-        keyCode: UInt32(kVK_ANSI_T),
+        keyCode: UInt32(kVK_ANSI_C),
         carbonModifiers: UInt32(cmdKey | shiftKey),
-        key: "T"
+        key: "C"
     )
 
     init(keyCode: UInt32, carbonModifiers: UInt32, key: String) {
