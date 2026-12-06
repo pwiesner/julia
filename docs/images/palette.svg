@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" role="img" aria-label="julia's palette: windows, sessions and commands on the left, a live preview of the selected window on the right">
+<rect x="0.5" y="0.5" width="1099" height="559" rx="14" fill="#2e3440" stroke="#434c5e"/>
+<text x="18" y="31" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#9aa5b8">⌕</text>
+<text x="46" y="30" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#9aa5b8">Search sessions, windows, or commands…</text>
+<text x="1082" y="30" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8" text-anchor="end">13</text>
+<line x1="0" y1="48" x2="1100" y2="48" stroke="#434c5e"/>
+<line x1="520" y1="48" x2="520" y2="530" stroke="#434c5e"/>
+<line x1="0" y1="530" x2="1100" y2="530" stroke="#434c5e"/>
+<text x="16" y="549" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8">↩ Go</text>
+<text x="66.8" y="549" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8">⇥ Agents</text>
+<text x="142.39999999999998" y="549" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8">⌘1–9 Jump to row</text>
+<text x="267.59999999999997" y="549" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8">⌘R Rename</text>
+<text x="349.4" y="549" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8">⌘P Pull request</text>
+<text x="468.4" y="549" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8">⌘/ All keys</text>
+<text x="562.6" y="549" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8">esc Close</text>
+<text x="20" y="70" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#81a1c1" font-weight="600">Windows</text>
+<rect x="8" y="80" width="504" height="42" rx="6" fill="#5e81ac"/>
+<text x="27" y="98" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle">?</text>
+<text x="46" y="98" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#ffffff">work:2 web · checkout<tspan dx="8" font-size="12" fill="#ffffff">⎇ checkout-v2</tspan></text>
+<text x="46" y="114" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#ffffff">Use the v2 schema, or keep v1?</text>
+<text x="502" y="98" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="end">asked 2m ago · 212K ctx</text>
+<text x="27" y="142" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13" fill="#a3be8c" font-weight="700" text-anchor="middle">✓</text>
+<text x="46" y="142" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#e5e9f0">work:4 docs/<tspan dx="8" font-size="12" fill="#9aa5b8">⎇ main</tspan></text>
+<text x="46" y="158" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8" font-style="italic">“tighten the install section”</text>
+<text x="502" y="142" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8" text-anchor="end">finished 6m ago · 48K ctx</text>
+<text x="27" y="186" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13" fill="#ebcb8b" font-weight="700" text-anchor="middle">✻</text>
+<text x="46" y="186" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#e5e9f0">work:1 api/<tspan dx="8" font-size="12" fill="#9aa5b8">⎇ rate-limits</tspan></text>
+<text x="46" y="202" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8" font-style="italic">Adding rate limits to the upload route</text>
+<text x="502" y="186" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8" text-anchor="end">active now · 96K ctx</text>
+<rect x="8" y="212" width="504" height="42" rx="6" fill="#b48ead" fill-opacity="0.2"/>
+<text x="27" y="230" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13" fill="#a3be8c" font-weight="700" text-anchor="middle">✓</text>
+<text x="46" y="230" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#e5e9f0">work:5 infra/<tspan dx="8" font-size="12" fill="#9aa5b8">⎇ main</tspan></text>
+<text x="46" y="246" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8" font-style="italic">Rotating the staging certificates</text>
+<text x="502" y="230" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8" text-anchor="end">finished 52m ago · 131K ctx</text>
+<rect x="8" y="256" width="504" height="42" rx="6" fill="#d08770" fill-opacity="0.2"/>
+<text x="27" y="274" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13" fill="#88c0d0" font-weight="700" text-anchor="middle">?</text>
+<text x="46" y="274" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#e5e9f0">work:3 billing/<tspan dx="8" font-size="12" fill="#9aa5b8">⎇ invoices</tspan></text>
+<text x="46" y="290" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8" font-style="italic">Investigating the duplicate invoice</text>
+<text x="502" y="274" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8" text-anchor="end">asked 3h ago · cold 175K</text>
+<rect x="8" y="300" width="504" height="42" rx="6" fill="#7b88a1" fill-opacity="0.2"/>
+<text x="27" y="318" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13" fill="#a3be8c" font-weight="700" text-anchor="middle">✓</text>
+<text x="46" y="318" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#e5e9f0">work:6 notes<tspan dx="8" font-size="12" fill="#9aa5b8"></tspan></text>
+<text x="46" y="334" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8" font-style="italic">Weekly notes</text>
+<text x="502" y="318" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8" text-anchor="end">finished 1d ago · 17K ctx</text>
+<text x="20" y="360" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#81a1c1" font-weight="600">Sessions</text>
+<text x="27" y="388" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#9aa5b8" text-anchor="middle">▤</text>
+<text x="46" y="388" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#e5e9f0">work</text>
+<text x="46" y="404" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8">7 windows (attached)</text>
+<text x="20" y="430" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#81a1c1" font-weight="600">Commands</text>
+<text x="27" y="456" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#81a1c1" text-anchor="middle">≋</text>
+<text x="46" y="456" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#81a1c1">Tidy up</text>
+<text x="502" y="456" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="11" fill="#9aa5b8" text-anchor="end">tidy</text>
+<text x="27" y="481" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#81a1c1" text-anchor="middle">⊕</text>
+<text x="46" y="481" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#81a1c1">New session</text>
+<text x="502" y="481" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="11" fill="#9aa5b8" text-anchor="end">new &lt;name&gt;</text>
+<text x="27" y="506" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#81a1c1" text-anchor="middle">⊞</text>
+<text x="46" y="506" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#81a1c1">New window</text>
+<text x="502" y="506" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="11" fill="#9aa5b8" text-anchor="end">window</text>
+<text x="540" y="74" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#e5e9f0" font-weight="600">web · checkout</text>
+<text x="648" y="74" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8">~/projects/web · ⎇ checkout-v2</text>
+<circle cx="1052" cy="70" r="3" fill="#a3be8c"/>
+<text x="1060" y="74" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#9aa5b8">live</text>
+<text x="540" y="92" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#9aa5b8" font-style="italic">Use the v2 schema, or keep v1?</text>
+<rect x="540.5" y="104.5" width="540" height="410" rx="8" fill="#272c36" stroke="#434c5e"/>
+<text x="556" y="130" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="11.5" fill="#e5e9f0" xml:space="preserve">● The checkout form now validates on blur, and the failing</text>
+<text x="556" y="149" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="11.5" fill="#e5e9f0" xml:space="preserve">  test is fixed. One decision before I go on:</text>
+<text x="556" y="187" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="11.5" fill="#e5e9f0" xml:space="preserve">  The orders table has two shapes in use. v2 has the tax</text>
+<text x="556" y="206" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="11.5" fill="#e5e9f0" xml:space="preserve">  fields the new form needs, but three reports still read v1.</text>
+<text x="556" y="244" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="11.5" fill="#88c0d0" xml:space="preserve">  1. Move everything to v2 and update the three reports</text>
+<text x="556" y="263" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="11.5" fill="#88c0d0" xml:space="preserve">  2. Keep v1 and add the tax fields to it</text>
+<text x="556" y="301" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="11.5" fill="#9aa5b8" xml:space="preserve">✻ Worked for 4m 12s</text>
+<text x="556" y="339" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="11.5" fill="#e5e9f0" xml:space="preserve">❯ </text>
+<text x="556" y="377" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="11.5" fill="#9aa5b8" xml:space="preserve">  ⎇ checkout-v2  ·  ~/projects/web  ·  21% ctx  ·  ◷ 11:42</text>
+</svg>

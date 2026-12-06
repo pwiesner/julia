@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 196" width="1100" height="196" role="img" aria-label="A tmux status line showing julia's marks and field colours">
+<rect width="1100" height="196" rx="10" fill="#1d2129"/>
+<g transform="translate(0,18)">
+<rect x="0" y="0" width="1100" height="30" rx="3" fill="#2e3440"/>
+<polygon points="14,0 101.8,0 112.8,15 101.8,30 14,30 25,15" fill="#4c566a"/>
+<text x="34" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" xml:space="preserve"><tspan fill="#e5e9f0" fill-opacity="0.75">1 </tspan><tspan fill="#ebcb8b" font-weight="700">✻ </tspan><tspan fill="#e5e9f0">api/</tspan></text>
+<polygon points="104.8,0 273.59999999999997,0 284.59999999999997,15 273.59999999999997,30 104.8,30 115.8,15" fill="#4c566a"/>
+<text x="124.8" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" xml:space="preserve"><tspan fill="#e5e9f0" fill-opacity="0.75">2 </tspan><tspan fill="#88c0d0" font-weight="700">? </tspan><tspan fill="#e5e9f0" text-decoration="underline">web · checkout</tspan></text>
+<polygon points="276.59999999999997,0 380.59999999999997,0 391.59999999999997,15 380.59999999999997,30 276.59999999999997,30 287.59999999999997,15" fill="#d08770"/>
+<text x="296.59999999999997" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" xml:space="preserve"><tspan fill="#2e3440" fill-opacity="0.75">3 </tspan><tspan fill="#2e3440">billing/</tspan></text>
+<polygon points="383.59999999999997,0 479.49999999999994,0 490.49999999999994,15 479.49999999999994,30 383.59999999999997,30 394.59999999999997,15" fill="#4c566a"/>
+<text x="403.59999999999997" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" xml:space="preserve"><tspan fill="#e5e9f0" fill-opacity="0.75">4 </tspan><tspan fill="#a3be8c" font-weight="700">✓ </tspan><tspan fill="#e5e9f0">docs/</tspan></text>
+<polygon points="482.49999999999994,0 570.3,0 581.3,15 570.3,30 482.49999999999994,30 493.49999999999994,15" fill="#b48ead"/>
+<text x="502.49999999999994" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" xml:space="preserve"><tspan fill="#2e3440" fill-opacity="0.75">5 </tspan><tspan fill="#2e3440">infra/</tspan></text>
+<polygon points="573.3,0 653.0,0 664.0,15 653.0,30 573.3,30 584.3,15" fill="#7b88a1"/>
+<text x="593.3" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" xml:space="preserve"><tspan fill="#2e3440" fill-opacity="0.75">6 </tspan><tspan fill="#2e3440">notes</tspan></text>
+<polygon points="656.0,0 760.0,0 771.0,15 760.0,30 656.0,30 667.0,15" fill="#88c0d0"/>
+<text x="676.0" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" font-weight="700" xml:space="preserve"><tspan fill="#2e3440" fill-opacity="0.75">7 </tspan><tspan fill="#2e3440">julia/</tspan><tspan fill="#2e3440"> *</tspan></text>
+<rect x="829.0" y="0" width="267.0" height="30" fill="#81a1c1"/>
+<text x="841.0" y="20" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="13.5" fill="#2e3440">use the v2 schema, or keep v1?</text>
+</g>
+<text x="16" y="84" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e5e9f0">Marks</text>
+<text x="18" y="108" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="14" font-weight="700" fill="#ebcb8b">✻</text>
+<text x="38" y="108" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9aa5b8">agent working</text>
+<text x="18" y="130" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="14" font-weight="700" fill="#88c0d0">?</text>
+<text x="38" y="130" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9aa5b8">agent asked you something</text>
+<text x="18" y="152" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="14" font-weight="700" fill="#bf616a">!</text>
+<text x="38" y="152" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9aa5b8">agent needs permission</text>
+<text x="18" y="174" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace" font-size="14" font-weight="700" fill="#a3be8c">✓</text>
+<text x="38" y="174" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9aa5b8">agent finished, unread</text>
+<text x="296" y="84" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e5e9f0">Fields</text>
+<rect x="296" y="97" width="13" height="13" rx="3" fill="#88c0d0"/>
+<text x="318" y="108" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9aa5b8">the window you are in</text>
+<rect x="296" y="119" width="13" height="13" rx="3" fill="#b48ead"/>
+<text x="318" y="130" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9aa5b8">prompt cache goes cold within 10 minutes</text>
+<rect x="296" y="141" width="13" height="13" rx="3" fill="#d08770"/>
+<text x="318" y="152" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9aa5b8">cache is cold, and a reply re-caches a big conversation</text>
+<rect x="296" y="163" width="13" height="13" rx="3" fill="#7b88a1"/>
+<text x="318" y="174" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9aa5b8">Claude compacted the conversation while you were away</text>
+<text x="712" y="84" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e5e9f0">Also</text>
+<text x="712" y="108" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9aa5b8"><tspan text-decoration="underline" fill="#e5e9f0">underlined</tspan>  where the jump hotkey goes next</text>
+<rect x="710" y="119" width="13" height="13" fill="#81a1c1"/>
+<text x="732" y="130" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#9aa5b8">on the right, the question that agent asked</text>
+</svg>
