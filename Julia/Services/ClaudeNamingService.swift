@@ -1,7 +1,7 @@
 import Foundation
 
-/// Asks Claude Code for a short tmux window name, through the user's own
-/// `claude` install and login (`claude -p`). Slow next to the local
+/// Asks Claude Code for tmux window names at three lengths, through the
+/// user's own `claude` install and login (`claude -p`). Slow next to the local
 /// suggestions — a couple of seconds — so it only runs when asked.
 ///
 /// The run is kept out of the way: hooks off, so beeper never sees a
@@ -18,10 +18,25 @@ enum ClaudeNamingService {
     }
 
     private static let instructions = """
-        You name tmux windows. Reply with only the name: 1 to 3 lowercase \
-        words, no quotes, no punctuation, no explanation. Name what the \
-        work in the window is about, not the tools it uses.
+        You name tmux windows. Reply with exactly three names, one per \
+        line, longest first, and nothing else: no quotes, no punctuation, \
+        no numbering, no labels, no explanation. All lowercase. \
+        Line 1: 2 to 4 words, at most 32 characters. \
+        Line 2: 1 or 2 words, at most 16 characters. \
+        Line 3: one word, at most 10 characters. \
+        Name what the work in the window is about, not the tools it uses.
         """
+
+    /// The three lengths asked for, as (words, characters): a descriptive
+    /// name, one that fits the sidebar, and a single word. Haiku often
+    /// overshoots, so each line is cut back to its limits here; the
+    /// single word gets a little slack over the prompt's 10, since a
+    /// word too long is dropped rather than cut.
+    private static let tiers: [(maxWords: Int, maxLength: Int)] = [
+        (4, 32),
+        (2, WindowNameSuggester.sidebarFitLength),
+        (1, 12)
+    ]
 
     /// What Claude is told about the window: everything julia knows that
     /// says what the work is, plus the bottom of the screen, which is
@@ -48,22 +63,29 @@ enum ClaudeNamingService {
     /// keep the request quick.
     static let screenLines = 60
 
-    /// Nil when claude is missing, fails, or takes longer than `timeout`.
-    static func suggestName(context: String, timeout: Duration = .seconds(30)) async -> String? {
-        guard let path = installedPath() else { return nil }
+    /// Longest first; empty when claude is missing, fails, or takes
+    /// longer than `timeout`.
+    static func suggestNames(context: String, timeout: Duration = .seconds(30)) async -> [String] {
+        guard let path = installedPath() else { return [] }
         let output = await run(path, input: context, timeout: timeout)
-        return output.flatMap(cleaned)
+        return output.map(cleaned) ?? []
     }
 
-    /// The first line of the reply, stripped of quotes and stray
-    /// punctuation a model sometimes adds anyway.
-    static func cleaned(_ reply: String) -> String? {
-        let line = reply
+    /// One name per line of the reply, each cut to its tier's limits,
+    /// with lines that come out empty or repeat a longer one dropped.
+    static func cleaned(_ reply: String) -> [String] {
+        let lines = reply
             .split(whereSeparator: \.isNewline)
-            .first
-            .map { $0.trimmingCharacters(in: .whitespaces.union(.punctuationCharacters).union(.symbols)) }
-        guard let line, !line.isEmpty, line.count <= 40 else { return nil }
-        return line
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+        var names: [String] = []
+        for (line, tier) in zip(lines, tiers) {
+            if let name = WindowNameSuggester.shortened(String(line), maxWords: tier.maxWords, maxLength: tier.maxLength),
+               !names.contains(name) {
+                names.append(name)
+            }
+        }
+        return names
     }
 
     private static func run(_ path: String, input: String, timeout: Duration) async -> String? {

@@ -50,8 +50,9 @@ final class PaletteViewModel {
     private(set) var renameSuggestions: [String] = []
     /// The window on the rename screen, kept for asking Claude about it.
     private var renamingWindow: TmuxWindow?
-    /// Claude's name for the window being renamed, once it answers.
-    private(set) var claudeNameSuggestion: String?
+    /// Claude's names for the window being renamed, longest first, once
+    /// it answers.
+    private(set) var claudeNameSuggestions: [String] = []
     private(set) var isAskingClaude = false
     private(set) var didClaudeFail = false
     private var claudeNamingTask: Task<Void, Never>?
@@ -137,22 +138,25 @@ final class PaletteViewModel {
     }
 
     /// Last on the rename screen: the row that asks Claude, which becomes
-    /// Claude's answer once there is one. Kept in one place so the list
-    /// doesn't shift under the selection when the answer arrives.
+    /// Claude's answers once there are some. Kept at the bottom so the
+    /// rows above don't shift under the selection when they arrive.
     private func claudeItems(target: String) -> [PaletteItem] {
         guard canAskClaude else { return [] }
-        var item = if let claudeNameSuggestion {
-            renameItem(named: claudeNameSuggestion, target: target, icon: "sparkles")
-        } else {
-            PaletteItem(
-                title: isAskingClaude
-                    ? "Asking Claude…"
-                    : didClaudeFail ? "Claude didn't answer, try again" : "Ask Claude for a name",
-                subtitle: nil,
-                icon: "sparkles",
-                action: .askClaudeForName
-            )
+        if !claudeNameSuggestions.isEmpty {
+            return claudeNameSuggestions.enumerated().map { offset, name in
+                var item = renameItem(named: name, target: target, icon: "sparkles")
+                item.sectionTitle = offset == 0 ? "Claude" : nil
+                return item
+            }
         }
+        var item = PaletteItem(
+            title: isAskingClaude
+                ? "Asking Claude…"
+                : didClaudeFail ? "Claude didn't answer, try again" : "Ask Claude for a name",
+            subtitle: nil,
+            icon: "sparkles",
+            action: .askClaudeForName
+        )
         item.sectionTitle = "Claude"
         return [item]
     }
@@ -1099,14 +1103,15 @@ final class PaletteViewModel {
         renamingWindow = nil
         claudeNamingTask?.cancel()
         claudeNamingTask = nil
-        claudeNameSuggestion = nil
+        claudeNameSuggestions = []
         isAskingClaude = false
         didClaudeFail = false
     }
 
-    /// Asks Claude for a name in the background; the palette stays
-    /// usable, and the answer replaces the ask row and takes the
-    /// selection so return applies it. An answer that arrives after the
+    /// Asks Claude for names in the background; the palette stays
+    /// usable, and the answers replace the ask row. The selection lands
+    /// on the longest one that fits the sidebar, so return applies a
+    /// name that shows whole there. An answer that arrives after the
     /// rename screen closed is dropped.
     private func askClaudeForName(target: String) {
         guard let window = renamingWindow, !isAskingClaude else { return }
@@ -1114,16 +1119,16 @@ final class PaletteViewModel {
         didClaudeFail = false
         claudeNamingTask = Task {
             let screen = (try? await tmuxService.paneText(target: target)) ?? ""
-            let name = await ClaudeNamingService.suggestName(
+            let names = await ClaudeNamingService.suggestNames(
                 context: ClaudeNamingService.context(for: window, screen: screen)
             )
             guard !Task.isCancelled, mode == .enteringInput(command: .renameWindow, target: target) else { return }
             isAskingClaude = false
-            claudeNameSuggestion = name
-            didClaudeFail = name == nil
-            if name != nil {
-                selectedIndex = filteredItems.count - 1
-            }
+            claudeNameSuggestions = names
+            didClaudeFail = names.isEmpty
+            guard !names.isEmpty else { return }
+            let pick = names.firstIndex { $0.count <= WindowNameSuggester.sidebarFitLength } ?? 0
+            selectedIndex = filteredItems.count - names.count + pick
         }
     }
 
