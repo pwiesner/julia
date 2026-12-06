@@ -40,7 +40,14 @@ Julia needs macOS 14 and tmux. Everything else under [Prerequisites](#prerequisi
 
 ## The Palette
 
-Press ⇧⌘C from anywhere to open the palette, type to narrow it down, and press Return to go. Both global hotkeys can be changed in Settings.
+Press ⇧⌘C from anywhere to open the palette, type to narrow it down, and press Return to go.
+
+Julia has two global hotkeys, and both can be changed in Settings ▸ Keyboard Shortcuts:
+
+| Hotkey | What it does |
+|---|---|
+| ⇧⌘C | Open or close the palette |
+| ⌥⌘J | Jump straight to the agent that has waited on you longest, without opening the palette. Press it again for the next one |
 
 ### Windows
 
