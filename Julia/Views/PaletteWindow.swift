@@ -36,6 +36,11 @@ final class PaletteWindowController {
         let hostingView = NSHostingView(rootView: AnyView(content))
         hostingView.frame = panel.contentView?.bounds ?? .zero
         hostingView.autoresizingMask = [.width, .height]
+        // The panel is titled (it needs to be, to take key status) with a
+        // full-size content view, so the hidden title bar still counts as
+        // a safe area. Left in, it shortens the room the palette is laid
+        // out in and the bottom of it falls off the panel.
+        hostingView.safeAreaRegions = []
 
         panel.contentView?.subviews.forEach { $0.removeFromSuperview() }
         panel.contentView?.addSubview(hostingView)
