@@ -495,6 +495,26 @@ actor TmuxService {
         _ = try await execute(["kill-window", "-t", "\(sessionName):\(windowIndex)"])
     }
 
+    /// Writes julia's per-window status into `@julia_*` user options, and
+    /// the jump summary into the global `@julia_go`, in one tmux run.
+    /// Inert by themselves: only status formats that mention them show
+    /// anything. A window that closed mid-scan fails its set and cuts the
+    /// run short; the next scan repairs it.
+    nonisolated func publishStatusLine(_ entries: [StatusLineEntry], go: String) async {
+        var arguments = ["set-option", "-g", "@julia_go", go]
+        for entry in entries {
+            let options = [
+                ("@julia_mark", entry.mark),
+                ("@julia_name", entry.name),
+                ("@julia_next", entry.isNext ? "1" : "")
+            ]
+            for (option, value) in options {
+                arguments += [";", "set-option", "-w", "-t", entry.windowId, option, value]
+            }
+        }
+        _ = try? await execute(arguments)
+    }
+
     func renameWindow(_ newName: String, target: String? = nil) async throws {
         if let target {
             _ = try await execute(["rename-window", "-t", target, newName])

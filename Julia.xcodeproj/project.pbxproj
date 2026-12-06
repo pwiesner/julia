@@ -20,6 +20,7 @@
 		E01000040 /* TranscriptService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000040 /* TranscriptService.swift */; };
 		E01000041 /* PullRequestService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000041 /* PullRequestService.swift */; };
 		E01000050 /* WindowNameSuggester.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000050 /* WindowNameSuggester.swift */; };
+		E01000053 /* StatusLineService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000053 /* StatusLineService.swift */; };
 		E01000051 /* ClaudeNamingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000051 /* ClaudeNamingService.swift */; };
 		E01000044 /* HealthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000044 /* HealthService.swift */; };
 		E01000046 /* SeenLedgerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000046 /* SeenLedgerService.swift */; };
@@ -36,6 +37,7 @@
 		E01000027 /* PaletteAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000027 /* PaletteAppearance.swift */; };
 		E01000032 /* NotificationMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000032 /* NotificationMode.swift */; };
 		E01000049 /* NudgeDelay.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000049 /* NudgeDelay.swift */; };
+		E01000052 /* StatusLineEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000052 /* StatusLineEntry.swift */; };
 		E01000033 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000033 /* NotificationService.swift */; };
 		E01000026 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000026 /* SettingsView.swift */; };
 		E01000022 /* ClaudeActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02000022 /* ClaudeActivity.swift */; };
@@ -61,6 +63,7 @@
 		E02000040 /* TranscriptService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptService.swift; sourceTree = "<group>"; };
 		E02000041 /* PullRequestService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PullRequestService.swift; sourceTree = "<group>"; };
 		E02000050 /* WindowNameSuggester.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowNameSuggester.swift; sourceTree = "<group>"; };
+		E02000053 /* StatusLineService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusLineService.swift; sourceTree = "<group>"; };
 		E02000051 /* ClaudeNamingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeNamingService.swift; sourceTree = "<group>"; };
 		E02000044 /* HealthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthService.swift; sourceTree = "<group>"; };
 		E02000046 /* SeenLedgerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeenLedgerService.swift; sourceTree = "<group>"; };
@@ -77,6 +80,7 @@
 		E02000027 /* PaletteAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaletteAppearance.swift; sourceTree = "<group>"; };
 		E02000032 /* NotificationMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationMode.swift; sourceTree = "<group>"; };
 		E02000049 /* NudgeDelay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NudgeDelay.swift; sourceTree = "<group>"; };
+		E02000052 /* StatusLineEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusLineEntry.swift; sourceTree = "<group>"; };
 		E02000033 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		E02000026 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		E02000022 /* ClaudeActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeActivity.swift; sourceTree = "<group>"; };
@@ -140,6 +144,7 @@
 				E02000027 /* PaletteAppearance.swift */,
 				E02000032 /* NotificationMode.swift */,
 				E02000049 /* NudgeDelay.swift */,
+				E02000052 /* StatusLineEntry.swift */,
 				E02000004 /* TmuxCommand.swift */,
 			);
 			path = Models;
@@ -155,6 +160,7 @@
 				E02000040 /* TranscriptService.swift */,
 				E02000041 /* PullRequestService.swift */,
 				E02000050 /* WindowNameSuggester.swift */,
+				E02000053 /* StatusLineService.swift */,
 				E02000051 /* ClaudeNamingService.swift */,
 				E02000044 /* HealthService.swift */,
 				E02000046 /* SeenLedgerService.swift */,
@@ -285,6 +291,7 @@
 				E01000040 /* TranscriptService.swift in Sources */,
 				E01000041 /* PullRequestService.swift in Sources */,
 				E01000050 /* WindowNameSuggester.swift in Sources */,
+				E01000053 /* StatusLineService.swift in Sources */,
 				E01000051 /* ClaudeNamingService.swift in Sources */,
 				E01000044 /* HealthService.swift in Sources */,
 				E01000046 /* SeenLedgerService.swift in Sources */,
@@ -301,6 +308,7 @@
 				E01000027 /* PaletteAppearance.swift in Sources */,
 				E01000032 /* NotificationMode.swift in Sources */,
 				E01000049 /* NudgeDelay.swift in Sources */,
+				E01000052 /* StatusLineEntry.swift in Sources */,
 				E01000033 /* NotificationService.swift in Sources */,
 				E01000026 /* SettingsView.swift in Sources */,
 				E01000022 /* ClaudeActivity.swift in Sources */,

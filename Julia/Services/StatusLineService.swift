@@ -1,0 +1,72 @@
+import Foundation
+
+/// Turns a scan's results into what the tmux status line shows: a state
+/// mark and a meaningful name per window, and the one window julia
+/// expects the user to go to next, with the reason.
+///
+/// Julia only writes `@julia_*` user options. Nothing changes on screen
+/// until the user's own status formats refer to them, so how (and
+/// whether) any of it is drawn stays with their tmux theme.
+enum StatusLineService {
+    /// Marks are shapes as well as colours in the user's theme: the bar
+    /// has to read without colour.
+    static let workingMark = "✻"
+    static let askMark = "?"
+    static let permissionMark = "!"
+    static let unreadMark = "✓"
+
+    /// - Parameters:
+    ///   - marks: state mark by window id, for windows that have one.
+    ///   - next: the window the jump hotkey would go to, if any.
+    static func entries(
+        windows: [TmuxWindow],
+        marks: [String: String],
+        next: TmuxWindow?
+    ) -> [StatusLineEntry] {
+        windows.map { window in
+            StatusLineEntry(
+                windowId: window.id,
+                mark: marks[window.id] ?? "",
+                name: sanitized(window.displayTitle),
+                isNext: window.id == next?.id
+            )
+        }
+    }
+
+    /// The right-hand summary, shown only for what the window list can't
+    /// say itself. A target in the session on screen is already marked
+    /// and underlined there, so repeating its number reads as a second,
+    /// competing window; only its question is worth the room. A target
+    /// in another session isn't in the list at all, so it is named.
+    /// Empty when nothing needs the user.
+    static func goText(for next: TmuxWindow?, currentSession: String?) -> String {
+        guard let next else { return "" }
+        let isOnScreen = next.sessionName == currentSession
+        let reason: String? = if next.agentActivity == .waitingForPermission {
+            isOnScreen ? nil : "needs permission"
+        } else if let ask = next.agentAsk {
+            shortened(ask)
+        } else {
+            isOnScreen ? nil : "unread"
+        }
+        guard let reason else { return "" }
+        return sanitized(isOnScreen ? reason : "\(next.sessionName):\(next.index) · \(reason)")
+    }
+
+    private static func shortened(_ text: String, to limit: Int = 28) -> String {
+        let line = text.split(whereSeparator: \.isNewline).first.map(String.init) ?? text
+        guard line.count > limit else { return line }
+        return line.prefix(limit).trimmingCharacters(in: .whitespaces) + "…"
+    }
+
+    /// tmux reads "#" as the start of a format or style when it draws the
+    /// status line, and a trailing ";" as a command separator when the
+    /// value is set.
+    private static func sanitized(_ text: String) -> String {
+        var cleaned = text.replacing("#", with: "")
+        while cleaned.hasSuffix(";") {
+            cleaned.removeLast()
+        }
+        return cleaned
+    }
+}

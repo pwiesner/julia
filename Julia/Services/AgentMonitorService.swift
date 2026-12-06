@@ -111,8 +111,7 @@ final class AgentMonitorService {
     /// it seen — the badge decrements immediately, and the next press
     /// naturally moves to the next one in the queue.
     func jumpToLongestWaiting() {
-        guard let target = waitingWindows.first(where: { !$0.isCurrent }) ?? waitingWindows.first
-        else { return }
+        guard let target = nextWaiting else { return }
 
         seenLedger.markSeen(target.id)
         waitingWindows.removeAll { $0.id == target.id }
@@ -158,14 +157,26 @@ final class AgentMonitorService {
         let nudgeDelay = NudgeDelay.saved
         var waiting: [TmuxWindow] = []
         var overdue: [TmuxWindow] = []
+        var marks: [String: String] = [:]
         for var window in windows {
-            guard let status = statuses[window.id], status.activity != .working else { continue }
+            guard let status = statuses[window.id] else { continue }
+            guard status.activity != .working else {
+                marks[window.id] = StatusLineService.workingMark
+                continue
+            }
             window.agentActivity = status.activity
             window.agentMessage = status.message
             window.agentSince = status.since
             window.agentTask = status.task
             // Day-old prompts are idle, not waiting; don't badge them.
             guard window.isAwaitingUser else { continue }
+            // A question or permission block is marked until answered,
+            // seen or not; a finished reply only while unread (below).
+            if window.agentActivity == .waitingForPermission {
+                marks[window.id] = StatusLineService.permissionMark
+            } else if !window.isUnreadReply {
+                marks[window.id] = StatusLineService.askMark
+            }
             let asked = window.askedAt ?? .distantPast
 
             if window.isCurrent && terminalFrontmost {
@@ -210,6 +221,38 @@ final class AgentMonitorService {
             }
 
         postNotifications()
+
+        for window in waitingWindows where window.isUnreadReply {
+            marks[window.id] = StatusLineService.unreadMark
+        }
+        // The same window the jump hotkey would pick, so the status line
+        // never promises a different destination than the key delivers.
+        let next = nextWaiting
+        await tmuxService.publishStatusLine(
+            StatusLineService.entries(
+                windows: windows,
+                marks: marks,
+                next: next
+            ),
+            go: StatusLineService.goText(
+                for: next,
+                currentSession: windows.first(where: \.isCurrent)?.sessionName
+            )
+        )
+    }
+
+    /// Where the jump hotkey goes: the most urgent unseen agent that
+    /// isn't the window the user is already on.
+    private var nextWaiting: TmuxWindow? {
+        waitingWindows.first(where: { !$0.isCurrent }) ?? waitingWindows.first
+    }
+
+    /// Rescans outside the regular cadence, for when something julia
+    /// can't otherwise observe has changed — a native window switch.
+    func rescan() {
+        Task { [weak self] in
+            await self?.scan()
+        }
     }
 
     /// One notification per ask, honoring the user's notification mode;

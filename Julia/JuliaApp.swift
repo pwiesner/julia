@@ -59,6 +59,11 @@ struct JuliaApp: App {
             notificationService.activate()
             agentMonitor.notifications = notificationService
             agentMonitor.start()
+            // Which window is current decides what counts as seen; a
+            // native switch must not wait for the 30s scan to show.
+            visitIngest.onSwitch = { [agentMonitor] in
+                agentMonitor.rescan()
+            }
             visitIngest.start()
         }
     }

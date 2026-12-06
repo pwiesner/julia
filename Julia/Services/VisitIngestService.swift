@@ -47,6 +47,10 @@ final class VisitIngestService {
     /// noticed without re-running set-hook on every palette open.
     private var hookedServerPid: String?
 
+    /// Called when the hooks report a window or session switch, so
+    /// state that depends on where the user is can refresh right away.
+    var onSwitch: (() -> Void)?
+
     init(history: VisitHistoryService) {
         self.history = history
     }
@@ -132,6 +136,7 @@ final class VisitIngestService {
                 at: Date(timeIntervalSince1970: epoch)
             )
         }
+        onSwitch?()
     }
 
     private func ingest(windowId: String, sessionId: String, at date: Date) {
