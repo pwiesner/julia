@@ -111,7 +111,7 @@ Typing a name that isn't a session offers to create one, but only on ⇧Return. 
 
 - **Agents** (Tab): The same windows sorted by what they need. Needs permission first, then needs you, then working, then idle.
 - **Tidy** (type `tidy`): Idle agents and stale windows in one list. ⇧⌘W asks the selected agent to wrap up gracefully. ⌘K kills the selected window, here and only here.
-- **Rename** (⌘R): Renames the window you are in. Julia suggests names from what it already knows, like Claude's task title, the worktree note and the branch. "Ask Claude" gets three more, and you can always type your own.
+- **Rename** (⌘R): Renames the window you are in. Julia suggests names from what it already knows, like Claude's task title, the worktree note and the branch. "Ask Claude" sits at the top and is selected when the screen opens, so return asks and a second return takes Claude's pick. "Ask Claude again" gets a fresh three, and you can always type your own.
 
 ## The Status Line
 

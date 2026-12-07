@@ -137,6 +137,9 @@ struct PaletteItem: Identifiable, Sendable {
     var caution: AgentCaution? = nil
     /// When set, a section header with this title renders above the row.
     var sectionTitle: String? = nil
+    /// A name offered on the rename screen: a value to pick, so it reads
+    /// like a place (plain text) and the ask rows around it stay verbs.
+    var readsAsName: Bool = false
     /// Stale rows render dimmed until hovered or selected.
     var isStale: Bool = false
     /// Rows that create things activate only via shift-return or an

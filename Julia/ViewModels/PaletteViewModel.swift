@@ -53,6 +53,9 @@ final class PaletteViewModel {
     /// Claude's names for the window being renamed, longest first, once
     /// it answers.
     private(set) var claudeNameSuggestions: [String] = []
+    /// Every name Claude has offered on this rename screen, so asking
+    /// again gets a fresh set rather than the same three.
+    private var claudeNamesOffered: [String] = []
     private(set) var isAskingClaude = false
     private(set) var didClaudeFail = false
     private var claudeNamingTask: Task<Void, Never>?
@@ -123,8 +126,9 @@ final class PaletteViewModel {
     }
 
     /// The rename screen: what's typed so far (when anything is), then
-    /// the suggestions. Return applies the selected row, so a suggestion
-    /// is one keypress and a custom name is typed then return.
+    /// Claude, then the local suggestions. With nothing typed the Claude
+    /// row is selected on open, so return asks and a second return takes
+    /// its answer; a custom name is typed then return.
     private func renameItems(target: String) -> [PaletteItem] {
         let typed = searchText.trimmingCharacters(in: .whitespaces)
         let suggestions = renameSuggestions.filter { $0.caseInsensitiveCompare(typed) != .orderedSame }
@@ -134,20 +138,25 @@ final class PaletteViewModel {
             item.sectionTitle = offset == 0 ? "Suggestions" : nil
             return item
         }
-        return typedItem + suggestionItems + claudeItems(target: target)
+        return typedItem + claudeItems(target: target) + suggestionItems
     }
 
-    /// Last on the rename screen: the row that asks Claude, which becomes
-    /// Claude's answers once there are some. Kept at the bottom so the
-    /// rows above don't shift under the selection when they arrive.
+    /// First on the rename screen after anything typed: the row that asks
+    /// Claude, and once it has answered, that row asking again for a
+    /// fresh set, with the answers under it.
     private func claudeItems(target: String) -> [PaletteItem] {
         guard canAskClaude else { return [] }
         if !claudeNameSuggestions.isEmpty {
-            return claudeNameSuggestions.enumerated().map { offset, name in
-                var item = renameItem(named: name, target: target, icon: "sparkles")
-                item.sectionTitle = offset == 0 ? "Claude" : nil
-                return item
-            }
+            var again = PaletteItem(
+                title: isAskingClaude
+                    ? "Asking Claude…"
+                    : didClaudeFail ? "Claude didn't answer, try again" : "Ask Claude again",
+                subtitle: nil,
+                icon: "arrow.clockwise",
+                action: .askClaudeForName
+            )
+            again.sectionTitle = "Claude"
+            return [again] + claudeNameSuggestions.map { renameItem(named: $0, target: target, icon: "sparkles") }
         }
         var item = PaletteItem(
             title: isAskingClaude
@@ -162,12 +171,14 @@ final class PaletteViewModel {
     }
 
     private func renameItem(named name: String, target: String, icon: String) -> PaletteItem {
-        PaletteItem(
+        var item = PaletteItem(
             title: name,
             subtitle: nil,
             icon: icon,
             action: .executeCommand(TmuxCommand(type: .renameWindow, argument: name, targetSession: target))
         )
+        item.readsAsName = true
+        return item
     }
 
     private var browsingItems: [PaletteItem] {
@@ -1134,31 +1145,46 @@ final class PaletteViewModel {
         claudeNamingTask?.cancel()
         claudeNamingTask = nil
         claudeNameSuggestions = []
+        claudeNamesOffered = []
         isAskingClaude = false
         didClaudeFail = false
     }
 
     /// Asks Claude for names in the background; the palette stays
-    /// usable, and the answers replace the ask row. The selection lands
-    /// on the longest one that fits the sidebar, so return applies a
-    /// name that shows whole there. An answer that arrives after the
-    /// rename screen closed is dropped.
+    /// usable, and the answers replace the ask row (or the previous
+    /// answers, when asking again — those are passed along so Claude
+    /// offers different ones). If the ask row was still selected, the
+    /// selection lands on the longest answer that fits the sidebar, so
+    /// return applies a name that shows whole there; a row picked while
+    /// waiting stays picked. An answer that arrives after the rename
+    /// screen closed is dropped.
     private func askClaudeForName(target: String) {
         guard let window = renamingWindow, !isAskingClaude else { return }
         isAskingClaude = true
         didClaudeFail = false
+        let avoiding = claudeNamesOffered
         claudeNamingTask = Task {
             let screen = (try? await tmuxService.paneText(target: target)) ?? ""
             let names = await ClaudeNamingService.suggestNames(
-                context: ClaudeNamingService.context(for: window, screen: screen)
+                context: ClaudeNamingService.context(for: window, screen: screen, avoiding: avoiding)
             )
             guard !Task.isCancelled, mode == .enteringInput(command: .renameWindow, target: target) else { return }
+            let before = filteredItems
+            let selected = selectedIndex < before.count ? before[selectedIndex] : nil
             isAskingClaude = false
-            claudeNameSuggestions = names
             didClaudeFail = names.isEmpty
             guard !names.isEmpty else { return }
-            let pick = names.firstIndex { $0.count <= WindowNameSuggester.sidebarFitLength } ?? 0
-            selectedIndex = filteredItems.count - names.count + pick
+            claudeNameSuggestions = names
+            claudeNamesOffered += names
+            let after = filteredItems
+            let wasOnAskRow = if case .askClaudeForName = selected?.action { true } else { false }
+            if let selected, !wasOnAskRow,
+               let kept = after.firstIndex(where: { $0.id == selected.id }) {
+                selectedIndex = kept
+            } else if let askRow = after.firstIndex(where: { if case .askClaudeForName = $0.action { true } else { false } }) {
+                let pick = names.firstIndex { $0.count <= WindowNameSuggester.sidebarFitLength } ?? 0
+                selectedIndex = askRow + 1 + pick
+            }
         }
     }
 

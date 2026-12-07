@@ -91,7 +91,7 @@ struct CommandRowView: View {
     private var titleStyle: AnyShapeStyle {
         if isSelected {
             AnyShapeStyle(selectedInk)
-        } else if isCommand {
+        } else if isCommand, !item.readsAsName {
             theme.link.map(AnyShapeStyle.init) ?? AnyShapeStyle(.secondary)
         } else {
             AnyShapeStyle(.primary)

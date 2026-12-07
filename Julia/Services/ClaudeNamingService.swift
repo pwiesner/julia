@@ -40,8 +40,9 @@ enum ClaudeNamingService {
 
     /// What Claude is told about the window: everything julia knows that
     /// says what the work is, plus the bottom of the screen, which is
-    /// usually the most recent exchange.
-    static func context(for window: TmuxWindow, screen: String) -> String {
+    /// usually the most recent exchange. Names already offered are listed
+    /// so asking again brings different ones.
+    static func context(for window: TmuxWindow, screen: String, avoiding offered: [String] = []) -> String {
         let facts: [(String, String?)] = [
             ("Project", window.worktree?.project ?? window.projectName),
             ("Worktree", window.worktree?.name),
@@ -56,7 +57,8 @@ enum ClaudeNamingService {
             .split(separator: "\n", omittingEmptySubsequences: false)
             .suffix(screenLines)
             .joined(separator: "\n")
-        return (known + ["", "Bottom of the window's screen:", tail]).joined(separator: "\n")
+        let avoid = offered.isEmpty ? [] : ["", "Already suggested, so offer different names: \(offered.joined(separator: ", "))"]
+        return (known + avoid + ["", "Bottom of the window's screen:", tail]).joined(separator: "\n")
     }
 
     /// Enough of the screen to catch the last exchange, small enough to
